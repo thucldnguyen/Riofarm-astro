@@ -4,6 +4,7 @@ import '../styles/storefront.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
+import { shell, type Locale } from '../lib/locale';
 
 export interface Props {
   title: string;
@@ -15,6 +16,8 @@ export interface Props {
   jsonLd?: object;
   noPaddingBottom?: boolean;
   mainClass?: string;
+  locale?: Locale;
+  homeTranslations?: boolean;
 }
 
 const {
@@ -27,11 +30,13 @@ const {
   jsonLd,
   noPaddingBottom = false,
   mainClass,
+  locale = "vi",
+  homeTranslations = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,16 +48,18 @@ const {
       ogImage={ogImage}
       noindex={noindex}
       jsonLd={jsonLd}
+      locale={locale}
+      homeTranslations={homeTranslations}
     />
     {mainClass !== 'orchard-home' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" />}
     <script is:inline src="/cart.js"></script>
   </head>
   <body class:list={[mainClass === 'orchard-home' && 'orchard-page']}>
-    <Header />
+    <Header {locale} {homeTranslations} />
     <main class:list={["main-content", mainClass]} style={noPaddingBottom ? 'padding-bottom:0' : ''}>
       <slot />
     </main>
-    <Footer orchard={mainClass === 'orchard-home'} />
+    <Footer orchard={mainClass === 'orchard-home'} {locale} />
 
     <!-- Zalo Floating Button -->
     <a
@@ -60,8 +67,8 @@ const {
       target="_blank"
       rel="noopener noreferrer"
       class="zalo-float"
-      aria-label="Liên hệ Zalo Rio Farm"
-      title="Nhắn Zalo cho chúng tôi"
+      aria-label={shell[locale].zalo}
+      title={shell[locale].zaloTitle}
     >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
         <rect x="2" y="2" width="60" height="60" rx="20" fill="#0068ff" />

@@ -1,5 +1,8 @@
 ---
-const { orchard = false } = Astro.props;
+import { shell, type Locale } from '../lib/locale';
+interface Props { orchard?: boolean; locale?: Locale }
+const { orchard = false, locale = 'vi' } = Astro.props;
+const copy = shell[locale];
 const currentYear = new Date().getFullYear();
 
 const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.8041489407865!2d108.1795899743631!3d11.708279741316327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31715bbfbfaa993f%3A0xc88d819f06a65760!2sRio%20macca!5e0!3m2!1sen!2s!4v1701957242833!5m2!1sen!2s";
@@ -19,13 +22,13 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.80414
     <div class="footer-grid">
       <!-- Contact info -->
       <div>
-        <h6 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--gold);">Liên hệ:</h6>
+        <h6 style="font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--gold);">{copy.contact}:</h6>
         <ul style="list-style:circle;margin-left:1.2rem;line-height:2;">
-          <li>Hộ kinh doanh: RIO MACCA</li>
-          <li>Địa chỉ: Thôn Đoàn Kết, xã Đan Phượng, huyện Lâm Hà, tỉnh Lâm Đồng</li>
-          <li>Số điện thoại: <a href="tel:0977742047" style="color:var(--gold);">0977742047</a></li>
-          <li>Người đại diện: Nguyễn Thị Ánh</li>
-          <li>Năm thành lập: 2021</li>
+          <li>{copy.business} RIO MACCA</li>
+          <li>{copy.address} <span lang="vi">Thôn Đoàn Kết, xã Đan Phượng, huyện Lâm Hà, tỉnh Lâm Đồng</span></li>
+          <li>{copy.phone} <a href="tel:0977742047" style="color:var(--gold);">0977742047</a></li>
+          <li>{copy.rep} Nguyễn Thị Ánh</li>
+          <li>{copy.founded} 2021</li>
         </ul>
 
         <!-- Social icons -->
@@ -36,7 +39,7 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.80414
           <a href="mailto:riomacca@gmail.com" aria-label="Email Rio Macca" style="color:var(--gold);font-size:1.5rem;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
           </a>
-          <a href="tel:0977742047" aria-label="Gọi điện Rio Macca" style="color:var(--gold);font-size:1.5rem;">
+          <a href="tel:0977742047" aria-label={copy.call} style="color:var(--gold);font-size:1.5rem;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.24 1.01L6.62 10.79z"/></svg>
           </a>
         </div>
@@ -52,10 +55,10 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.80414
           allowfullscreen={true}
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
-          title="Bản đồ Rio Macca Lâm Hà"
+          title={copy.map}
         ></iframe>
         {orchard && (
-          <a class="orchard-map-link" href="https://www.google.com/maps/search/?api=1&query=Rio+Macca+L%C3%A2m+H%C3%A0" target="_blank" rel="noopener noreferrer">Mở bản đồ Rio Macca</a>
+          <a class="orchard-map-link" href="https://www.google.com/maps/search/?api=1&query=Rio+Macca+L%C3%A2m+H%C3%A0" target="_blank" rel="noopener noreferrer">{copy.openMap}</a>
         )}
       </div>
     </div>
@@ -64,9 +67,9 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.80414
   <div class="footer-credit" style="border-top:1px solid #333;padding:1rem 0;text-align:center;color:#aaa;font-size:0.85rem;">
     <div class="container">
       <span>
-        {currentYear} © Rio Farm. Built by{' '}
+        {currentYear} © Rio Farm. {copy.built}{' '}
         <a href="https://www.thucldnguyen.com" target="_blank" rel="noopener" style="color:var(--gold);">Thuc Nguyen & Hao Nguyen</a>.{' '}
-        Powered by <a href="https://netlify.com" target="_blank" rel="noopener" style="color:var(--gold);">Netlify</a>.
+        {copy.powered} <a href="https://netlify.com" target="_blank" rel="noopener" style="color:var(--gold);">Netlify</a>.
       </span>
     </div>
   </div>
