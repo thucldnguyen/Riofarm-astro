@@ -6,6 +6,7 @@ import ProductCollectionGrid from '../components/ProductCollectionGrid.astro';
 import BlogPreviewGrid from '../components/BlogPreviewGrid.astro';
 import ContactForm from '../components/ContactForm.astro';
 import AttributeGrid from '../components/AttributeGrid.astro';
+import FarmGallery from '../components/FarmGallery.astro';
 import { blogPosts } from '../data/blog';
 
 const featuredPosts = blogPosts.slice(0, 3);
@@ -46,9 +47,11 @@ const orgJsonLd = {
   ogImage="/macca_farm.jpg"
   jsonLd={orgJsonLd}
   noPaddingBottom={true}
+  mainClass="rio-home"
 >
   <!-- Hero -->
   <Hero
+    variant="primary"
     image="/macca_farm.jpg"
     imageAlt="Vườn macadamia Rio Farm Lâm Hà"
     title="Rio Macca Lâm Hà"
@@ -87,7 +90,7 @@ const orgJsonLd = {
   </section>
 
   <!-- Blog Preview Section -->
-  <section class="section-pad" style="background:#fafafa;">
+  <section class="section-pad rio-blog-section">
     <div class="container">
       <h2 class="section-title">Blog Rio Macca</h2>
       <p class="section-subtitle">Những bài viết mới nhất về Rio Macca</p>
@@ -100,6 +103,7 @@ const orgJsonLd = {
 
   <!-- Hero 2 - Food Safety -->
   <Hero
+    variant="secondary"
     image="/antoanthucpham.webp"
     imageAlt="An toàn thực phẩm Rio Macca Lâm Hà"
     title="Nói không với hàng kém vệ sinh"
@@ -116,12 +120,7 @@ const orgJsonLd = {
     <div class="container">
       <h2 class="section-title">Rio Macca</h2>
       <p class="section-subtitle">Hãy tag chúng tôi trên social media: @riofarm</p>
-      <div class="social-grid" id="social-grid">
-        <img src="/social/coso2.jpeg" alt="Cơ sở Rio Macca" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;" />
-        <img src="/social/coso1.jpeg" alt="Vườn macadamia Rio" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;" />
-        <img src="/social/rio_banner.jpg" alt="Rio Macca Lâm Hà" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;" />
-        <img src="/social/rio_banner2.jpg" alt="Hạt macca sấy Rio" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;" />
-      </div>
+      <FarmGallery />
     </div>
   </section>
 
@@ -250,3 +249,17 @@ const orgJsonLd = {
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          target.classList.add('rio-reveal-in');
+          reveal.unobserve(target);
+        }
+      }
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.rio-home :is(.section-title, .quote-text, .testimonial-card, .rio-film-image)').forEach((element) => reveal.observe(element));
+  }
+</script>

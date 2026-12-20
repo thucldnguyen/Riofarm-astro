@@ -78,13 +78,13 @@ test.describe('404 Page', () => {
 
 test.describe('Custom 404 Page Direct', () => {
   test('404.html has correct content', async ({ page }) => {
-    await page.goto('/404');
+    await page.goto('/404.html');
     await expect(page.getByText('404').first()).toBeVisible();
     await expect(page.getByText('Trang không tìm thấy')).toBeVisible();
   });
 
   test('404 page has link back to home', async ({ page }) => {
-    await page.goto('/404');
+    await page.goto('/404.html');
     const homeLink = page.getByRole('link', { name: /Về trang chủ/i });
     await expect(homeLink).toBeVisible();
   });
@@ -102,7 +102,7 @@ test.describe('Navigation', () => {
     }
 
     await blogLink.click();
-    await expect(page).toHaveURL(/\/blog$/);
+    await expect(page).toHaveURL(/\/blog\/?$/);
   });
 
   test('clicking Liên Hệ navigates to /contact-us', async ({ page }) => {

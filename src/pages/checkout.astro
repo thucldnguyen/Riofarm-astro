@@ -28,6 +28,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <script>
+  import { escapeCartText } from "../lib/cart-display";
   const itemsEl = document.getElementById('checkout-items');
   const totalEl = document.getElementById('checkout-total');
   const formEl = document.getElementById('checkout-form');
@@ -42,7 +43,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return;
     }
 
-    itemsEl.innerHTML = items.map((i) => `<div style="display:flex;justify-content:space-between;margin:.4rem 0;"><span>${i.name} × ${i.quantity}</span><span>${window.RioCart.formatPrice(Number(i.price) * i.quantity)}</span></div>`).join('');
+    itemsEl.innerHTML = items.map((i) => `<div style="display:flex;justify-content:space-between;margin:.4rem 0;"><span>${escapeCartText(i.name)} × ${escapeCartText(i.quantity)}</span><span>${window.RioCart.formatPrice(Number(i.price) * i.quantity)}</span></div>`).join('');
     totalEl.textContent = window.RioCart.formatPrice(cartTotal);
   }
 

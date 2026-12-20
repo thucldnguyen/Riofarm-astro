@@ -138,7 +138,7 @@ const jsonLd = {
       const dataEl = document.getElementById('product-json');
       const addBtn = document.getElementById('add-to-cart');
       const buyNowBtn = document.getElementById('buy-now');
-      const qtyEl = document.getElementById('qty');
+      const qtyEl = document.querySelector<HTMLInputElement>('#qty');
       const feedback = document.getElementById('cart-feedback');
       const productData = dataEl ? JSON.parse(dataEl.textContent || '{}') : null;
 

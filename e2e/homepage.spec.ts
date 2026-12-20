@@ -11,7 +11,7 @@ test.describe('Homepage', () => {
   });
 
   test('hero loads with correct title', async ({ page }) => {
-    await expect(page.locator('.hero-title').first()).toContainText('Rio Farm');
+    await expect(page.locator('.hero-title').first()).toHaveText('Rio Macca Lâm Hà');
   });
 
   test('hero image is visible', async ({ page }) => {

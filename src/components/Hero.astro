@@ -9,6 +9,7 @@ export interface Props {
   maxWidth?: string;
   minHeight?: string;
   priority?: boolean;
+  variant?: 'primary' | 'secondary';
 }
 
 const {
@@ -21,10 +22,11 @@ const {
   maxWidth = '600px',
   minHeight = '500px',
   priority = false,
+  variant,
 } = Astro.props;
 ---
 
-<section class="hero-root" style={`min-height:${minHeight};`}>
+<section class:list={["hero-root", variant && `rio-${variant}`]} style={`min-height:${minHeight};`}>
   <img
     src={image}
     alt={imageAlt}
@@ -35,7 +37,7 @@ const {
   <div class="hero-overlay"></div>
   {(title || subtitle || ctaText) && (
     <div class="hero-content" style={`max-width:${maxWidth};`}>
-      {title && <h1 class="hero-title">{title}</h1>}
+      {title && (variant === 'secondary' ? <h2 class="hero-title">{title}</h2> : <h1 class="hero-title">{title}</h1>)}
       {subtitle && <p class="hero-subtitle">{subtitle}</p>}
       {ctaText && ctaHref && (
         <a href={ctaHref} class="btn-primary">{ctaText}</a>

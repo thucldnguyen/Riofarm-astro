@@ -1,0 +1,47 @@
+---
+const photographs = [
+  { src: '/social/coso2.jpeg', alt: 'Cơ sở Rio Macca' },
+  { src: '/social/coso1.jpeg', alt: 'Vườn macadamia Rio' },
+  { src: '/social/rio_banner.jpg', alt: 'Rio Macca Lâm Hà' },
+  { src: '/social/rio_banner2.jpg', alt: 'Hạt macca sấy Rio' },
+];
+---
+<div class="social-grid" id="social-grid">
+  {photographs.map(({ src, alt }) => (
+    <a class="rio-film-image" href={src} aria-label={alt}>
+      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    </a>
+  ))}
+</div>
+<dialog class="rio-gallery-dialog" aria-labelledby="rio-gallery-caption">
+  <form method="dialog"><button class="rio-close" aria-label="Đóng" autofocus>×</button></form>
+  <figure>
+    <img alt="" />
+    <figcaption id="rio-gallery-caption"></figcaption>
+  </figure>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.rio-gallery-dialog');
+  const expandedImage = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('figcaption');
+  if (dialog && expandedImage && caption && typeof dialog.showModal === 'function') {
+    let opener: HTMLAnchorElement | null = null;
+    document.querySelectorAll<HTMLAnchorElement>('.rio-film-image').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        const label = link.querySelector('img')?.alt ?? '';
+        expandedImage.src = link.href;
+        expandedImage.alt = label;
+        caption.textContent = label;
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => opener?.focus());
+  }
+</script>
