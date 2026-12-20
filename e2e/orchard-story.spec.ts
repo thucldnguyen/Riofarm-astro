@@ -51,9 +51,9 @@ test('video is click-to-load and releases its frame when closed', async ({ page 
 test('all existing products and all six testimonials stay accessible', async ({ page }) => {
   await page.goto('/');
   const cards = page.locator('.orchard-home #san-pham a.product-collection-item');
-  await expect(cards).toHaveCount(9);
+  await expect(cards).toHaveCount(10);
   const paths = await cards.evaluateAll(links => links.map(link => link.getAttribute('href')));
-  expect(new Set(paths).size).toBe(9);
+  expect(new Set(paths).size).toBe(10);
   await expect(page.locator('.orchard-review')).toHaveCount(6);
   await page.getByRole('button', { name: 'Nhận xét tiếp theo' }).click();
   await expect(page.locator('[data-review-status]')).toHaveText('02 / 06');

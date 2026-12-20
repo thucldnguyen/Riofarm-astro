@@ -43,7 +43,7 @@ const range = products.filter(({ productCode }) => !(productCode in detail));
         );
       })}
       {range.map((p) => (
-        <a class="product-collection-item range-card" href={`/product/${p.productCode}`}>
+        <a class="product-collection-item range-card" data-product={p.productCode} href={`/product/${p.productCode}`}>
           <div class="range-photo"><img src={p.image} alt={p.alt} loading="lazy" decoding="async" /></div>
           <div class="range-caption">
             <h3>{p.name}</h3>
@@ -97,6 +97,7 @@ const range = products.filter(({ productCode }) => !(productCode in detail));
     background: #e8dfcf;
   }
   .range-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .38s var(--rio-ease, ease-out); }
+  [data-product="nho-kho-chile"] img { object-position: center 74%; }
   .range-feature .range-photo { aspect-ratio: 1.33; }
   .range-macca .range-photo { background: #ffe899; }
   .range-macca .range-photo img {

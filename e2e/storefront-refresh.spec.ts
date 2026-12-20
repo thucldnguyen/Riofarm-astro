@@ -24,7 +24,7 @@ test('no-motion preference leaves the existing hero and product links usable', a
   await hero.getByRole('link', { name: 'Khám phá sản phẩm' }).click();
   await expect(page).toHaveURL(/#san-pham$/);
   await expect(page.locator('#san-pham').getByRole('heading', { name: 'Sản Phẩm' })).toBeVisible();
-  await expect(page.locator('.product-collection-item')).toHaveCount(9);
+  await expect(page.locator('.product-collection-item')).toHaveCount(10);
 });
 
 test('key storefront routes fit the viewport', async ({ page }) => {

@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProductByCode } from '../../data/products';
+
+const product = getProductByCode('nho-kho-chile')!;
+const base = 'https://riofarm.vn';
+const canonical = `${base}/product/${product.productCode}/`;
+const retailPrice = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(product.price));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  image: [base + product.image],
+  description: product.description,
+  brand: { '@type': 'Brand', name: 'Rio Macca' },
+  url: canonical,
+  offers: {
+    '@type': 'Offer',
+    url: canonical,
+    price: product.price,
+    priceCurrency: 'VND',
+    seller: { '@type': 'Organization', name: 'Rio Macca' },
+  },
+};
+---
+<BaseLayout title={`${product.name}, hũ 500 g | Rio Farm`} description={product.description} {canonical} ogType="product" ogImage={product.image} {jsonLd}>
+  <div class="container-large product-shell">
+    <nav class="breadcrumbs" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a><span aria-hidden="true">›</span>
+      <a href="/products/">Sản phẩm</a><span aria-hidden="true">›</span>
+      <span aria-current="page">{product.name}</span>
+    </nav>
+    <div class="product-content">
+      <figure class="raisin-photo">
+        <img src={product.image} alt={product.alt} width="900" height="1200" fetchpriority="high" decoding="async" />
+      </figure>
+      <section aria-labelledby="product-name">
+        <h1 id="product-name" class="product-name">{product.name}</h1>
+        <p class="product-vendor">bởi <strong>{product.vendor}</strong></p>
+        <p class="product-price-label">{retailPrice} <span>/ hũ 500 g</span></p>
+        <p class="product-copy">{product.description}</p>
+        <dl class="raisin-details">
+          <div><dt>Nguồn gốc</dt><dd>Chile</dd></div>
+          <div><dt>Quy cách</dt><dd>Hũ 500 g</dd></div>
+          <div><dt>Giá sỉ</dt><dd>Báo theo số lượng</dd></div>
+          <div><dt>Hóa đơn</dt><dd>Có xuất hóa đơn</dd></div>
+        </dl>
+        <p class="raisin-note">Nhắn Rio Macca để xác nhận giá và tình trạng hàng trước khi đặt.</p>
+        <a class="btn-primary" href="https://zalo.me/0977742047">Hỏi mua qua Zalo</a>
+        <p class="raisin-news"><a href="/blog/nho-kho-chile-ba-mau/">Đọc thông báo về nho khô Chile</a></p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  .raisin-photo { margin: 0; max-width: 34rem; }
+  .raisin-photo img { display:block; width:100%; height:auto; border-radius:clamp(.55rem,1.7vw,1.1rem); }
+  .product-price-label span { font-size:1rem; font-weight:500; color:var(--text-secondary); white-space:nowrap; }
+  .raisin-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.4rem 0; padding:1rem; background:#fff6d8; border-radius:.75rem; }
+  .raisin-details dt { color:#685842; font-size:.85rem; margin-bottom:.15rem; }
+  .raisin-details dd { font-weight:650; margin:0; }
+  .raisin-note { margin:1rem 0; color:var(--text-secondary); }
+  .raisin-news { margin-top:1rem; }
+  .raisin-news a { color:var(--rio-ochre); text-decoration:underline; text-underline-offset:.2em; }
+</style>

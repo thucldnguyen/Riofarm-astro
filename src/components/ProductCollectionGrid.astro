@@ -3,6 +3,7 @@ import { products } from '../data/products';
 
 const collections = products.map((p) => ({
   image: p.image,
+  code: p.productCode,
   title: p.name,
   text: 'Xem Chi Tiết',
   link: `/product/${p.productCode}`,
@@ -11,7 +12,7 @@ const collections = products.map((p) => ({
 
 <div class="product-collection-grid">
   {collections.map((col) => (
-    <a href={col.link} class="product-collection-item">
+    <a href={col.link} class="product-collection-item" data-product={col.code}>
       <div class="product-collection-image-wrapper">
         <img
           src={col.image}
@@ -37,6 +38,7 @@ const collections = products.map((p) => ({
   }
   .product-collection-image-wrapper { overflow: hidden; aspect-ratio: 1.12; background: var(--rio-cream); }
   .product-collection-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--rio-ease); }
+  [data-product="nho-kho-chile"] .product-collection-image { object-position: center 74%; }
   .product-collection-item:is(:hover,:focus-visible) { box-shadow: 0 10px 26px #2c221717; transform: translateY(-3px); }
   .product-collection-item:is(:hover,:focus-visible) .product-collection-image { transform: scale(1.055); }
   .product-collection-caption { display: grid; gap: .45rem; padding: clamp(.7rem,2.3vw,1.35rem); }
