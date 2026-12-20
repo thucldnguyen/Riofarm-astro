@@ -44,8 +44,12 @@ describe('Blog data', () => {
 });
 
 describe('Product data', () => {
-  it('should have 9 products', () => {
-    expect(products).toHaveLength(9);
+  it('should have 10 products', () => {
+    expect(products).toHaveLength(10);
+  });
+
+  it('lists the Chilean raisins with the announced retail price', () => {
+    expect(getProductByCode('nho-kho-chile')).toMatchObject({ price: '85000', name: 'Nho khô Chile ba màu' });
   });
 
   it('should have macca product', () => {

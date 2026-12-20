@@ -47,6 +47,19 @@ export const products: Product[] = [
     description: 'Dầu macadamia ép từ hạt mắc ca nguyên chất tại cơ sở Rio Macca, Lâm Hà. Tỷ lệ axit oleic (omega-9) cao đến 80% — vượt trội hơn dầu ô liu. Dùng được cho nấu ăn, trộn salad, và dưỡng da tóc tự nhiên.',
   },
   {
+    productCode: 'nho-kho-chile',
+    name: 'Nho khô Chile ba màu',
+    vendor: 'Rio Farm',
+    price: '85000',
+    alt: 'Hũ nho khô Chile ba màu của Rio Macca',
+    image: '/blogs/rio-news-dec-2026/nho-kho-chile.jpg',
+    tags: ['say', 'nho-kho'],
+    gallery: [
+      { image: '/blogs/rio-news-dec-2026/nho-kho-chile.jpg', alt: 'Hũ nho khô Chile ba màu của Rio Macca' },
+    ],
+    description: 'Nho khô ba màu phối trộn tại Chile. Quả to đều, dày thịt, dẻo ngọt, không khô cứng. Đóng hũ 500 g.',
+  },
+  {
     productCode: 'mix-nuts',
     name: 'Hạt mix',
     vendor: 'Rio Farm',

@@ -13,9 +13,9 @@ test.describe('Blog Index', () => {
     await expect(page.locator('.hero-root')).toBeVisible();
   });
 
-  test('all 12 blog posts are listed', async ({ page }) => {
+  test('all 14 blog posts are listed', async ({ page }) => {
     const cards = page.locator('.blog-preview-grid .blog-preview-card');
-    await expect(cards).toHaveCount(12);
+    await expect(cards).toHaveCount(14);
   });
 
   test('cau-chuyen-san-pham link exists', async ({ page }) => {
