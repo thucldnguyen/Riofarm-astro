@@ -1,0 +1,159 @@
+---
+const chapters = [
+  { eyebrow: 'Vùng đất', headline: 'Bắt đầu từ Lâm Hà', copy: 'Thổ nhưỡng và khí hậu Lâm Hà, Lâm Đồng tạo điều kiện cho cây mắc ca phát triển, cho hạt có hương vị đặc trưng riêng.', photo: '/blogs/riomacca.jpeg', alt: 'Quả mắc ca còn trên cành', width: 720, height: 960, position: '50% 58%', caption: 'Lâm Hà, Lâm Đồng' },
+  { eyebrow: 'Hạt mắc ca', headline: 'Thơm béo, vị bơ tự nhiên', copy: 'Bên trong lớp vỏ là phần nhân với hương vị bơ tự nhiên đặc trưng. Thơm ngon, dễ ăn, không cần chế biến.', photo: '/blogs/macadamia-nuts.jpeg', alt: 'Nhân mắc ca đã tách vỏ, bày cùng hạt nguyên vỏ', width: 1500, height: 996, position: '50% 47%', caption: 'Vỏ và nhân mắc ca' },
+  { eyebrow: 'Thành phẩm', headline: 'Hạt macadamia sấy cao cấp', copy: 'Hạt mắc ca sấy nguyên vỏ của Rio Macca đạt chứng nhận OCOP 3 sao, đóng gói hút chân không hoặc lon PET.', photo: '/social/rio_banner.jpg', alt: 'Hộp vàng và các sản phẩm mắc ca Rio Macca', width: 2568, height: 1926, position: '54% 54%', caption: 'Rio Macca · OCOP 3 sao' },
+];
+---
+<section id="hanh-trinh-macca" class="orchard-chapters" aria-labelledby="orchard-heading">
+  <header class="orchard-intro">
+    <p class="orchard-kicker">Hành trình hạt mắc ca</p>
+    <h2 id="orchard-heading">Từ vườn <em>đến bàn ăn.</em></h2>
+  </header>
+  <div class="orchard-timeline">
+    <div class="orchard-stage" aria-hidden="true">
+      <div class="orchard-plate">
+        {chapters.map((chapter, i) => (
+          <figure class:list={['orchard-frame', { 'is-current': i === 0 }]} data-chapter-frame>
+            <img src={chapter.photo} alt="" width={chapter.width} height={chapter.height} loading="lazy" decoding="async" style={`--crop:${chapter.position}`} />
+          </figure>
+        ))}
+        <span class="orchard-image-mark">Rio Macca</span>
+      </div>
+      <div class="orchard-rail" aria-hidden="true">
+        <span class="orchard-stage-index" data-stage-index>01 / 03</span>
+        <span class="orchard-progress"><span></span></span>
+        <span class="orchard-stage-caption" data-stage-caption>{chapters[0].caption}</span>
+      </div>
+    </div>
+    <div class="orchard-steps">
+      {chapters.map((chapter, i) => (
+        <article class="orchard-step" data-chapter-step data-caption={chapter.caption} aria-labelledby={`orchard-chapter-${i}`}>
+          <figure class="orchard-inline-image">
+            <img src={chapter.photo} alt={chapter.alt} width={chapter.width} height={chapter.height} loading="lazy" decoding="async" style={`--crop:${chapter.position}`} />
+            <figcaption>{chapter.caption}</figcaption>
+          </figure>
+          <div class="orchard-step-text">
+            <p class="orchard-kicker"><span class="orchard-number">0{i + 1}</span>{chapter.eyebrow}</p>
+            <h3 id={`orchard-chapter-${i}`}>{chapter.headline}</h3>
+            <p class="orchard-copy">{chapter.copy}</p>
+            {i === 2 && <a class="orchard-link" href="/product/macca">Xem hạt macadamia <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const story = document.querySelector<HTMLElement>('.orchard-chapters');
+  const desktop = window.matchMedia('(min-width: 60rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference)');
+  const steps = story ? Array.from(story.querySelectorAll<HTMLElement>('[data-chapter-step]')) : [];
+  const frames = story ? Array.from(story.querySelectorAll('[data-chapter-frame]')) : [];
+  const counter = story?.querySelector('[data-stage-index]');
+  const caption = story?.querySelector('[data-stage-caption]');
+  let queued = false;
+  let current = -1;
+
+  function updateStory() {
+    queued = false;
+    if (!story || !desktop.matches || !steps.length) return;
+    const bounds = story.getBoundingClientRect();
+    const h = window.innerHeight;
+    if (bounds.bottom < 0 || bounds.top > h) return;
+    const line = h * 0.52;
+    let active = 0;
+    const tops = steps.map(step => step.getBoundingClientRect().top);
+    tops.forEach((top, i) => { if (top <= line) active = i; });
+    const first = tops[0];
+    const last = tops[tops.length - 1];
+    const progress = Math.max(0, Math.min(1, (line - first) / Math.max(1, last - first)));
+    story.style.setProperty('--chapter-progress', String(progress));
+    if (active === current) return;
+    current = active;
+    frames.forEach((frame, i) => frame.classList.toggle('is-current', i === active));
+    if (counter) counter.textContent = `0${active + 1} / 0${steps.length}`;
+    if (caption) caption.textContent = steps[active].dataset.caption ?? '';
+  }
+
+  function queueStory() {
+    if (!desktop.matches || queued) return;
+    queued = true;
+    window.requestAnimationFrame(updateStory);
+  }
+
+  function syncStory() {
+    if (!story) return;
+    story.toggleAttribute('data-sticky-chapters', desktop.matches);
+    current = -1;
+    queueStory();
+  }
+
+  if (story) {
+    desktop.addEventListener('change', syncStory);
+    window.addEventListener('scroll', queueStory, { passive: true });
+    window.addEventListener('resize', queueStory, { passive: true });
+    syncStory();
+  }
+</script>
+
+
+<style>
+  .orchard-chapters {
+    --orchard-olive:#58613a;
+    --orchard-gold:#f5c518;
+    --orchard-serif:var(--rio-serif, Georgia, serif);
+    --orchard-ease:var(--rio-ease, cubic-bezier(.22,1,.36,1));
+    position:relative;
+    color:#302318;
+    padding:clamp(3.75rem,8vw,8rem) clamp(1.25rem,6vw,7rem);
+    background:#efe7d6;
+    scroll-margin-top:5rem;
+  }
+  .orchard-intro,.orchard-timeline{max-width:88rem;margin-inline:auto;}
+  .orchard-intro{padding-bottom:clamp(2rem,4vw,4rem);}
+  .orchard-kicker {
+    display:flex;align-items:center;gap:.7rem;
+    margin:0 0 1rem;color:#4e5735;font-size:.72rem;
+    font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  }
+  .orchard-intro .orchard-kicker:before{content:'';display:block;width:2.5rem;height:2px;background:#7d5c07;}
+  .orchard-intro h2 {
+    margin:0;font:400 clamp(2.85rem,7.1vw,7rem)/1.04 var(--orchard-serif);
+    letter-spacing:-.048em;text-wrap:balance;
+  }
+  .orchard-intro em{font-weight:400;color:#505a33;}
+  .orchard-stage{display:none;}
+  .orchard-step{display:grid;gap:1.4rem;align-items:center;margin:0 0 2.8rem;}
+  .orchard-step:last-child{margin-bottom:0;}
+  .orchard-inline-image{margin:0;}
+  .orchard-inline-image img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:var(--crop);}
+  .orchard-inline-image figcaption{color:#565f3a;font-size:.74rem;letter-spacing:.07em;margin-top:.5rem;}
+  .orchard-step h3{margin:0 0 .75rem;font:400 clamp(2rem,4.2vw,4.2rem)/1.08 var(--orchard-serif);letter-spacing:-.033em;text-wrap:balance;}
+  .orchard-copy{margin:0;color:#463b2b;font-size:clamp(.99rem,1.15vw,1.16rem);line-height:1.68;max-width:36ch;text-wrap:pretty;}
+  .orchard-number{color:#6f5008;border-top:1px solid #977316;padding-top:.18rem;}
+  .orchard-link{display:inline-flex;align-items:center;gap:1rem;margin-top:1.35rem;padding:.66rem 1.05rem;min-height:44px;border-radius:100rem;background:var(--orchard-gold);color:#302318;font-weight:700;font-size:.88rem;text-decoration:none;transition:background .2s;}
+  .orchard-link span{transition:transform .3s var(--orchard-ease);}
+  .orchard-link:is(:hover,:focus-visible){background:#ffdc64;}
+  .orchard-link:is(:hover,:focus-visible) span{transform:translate(.15rem,-.15rem);}
+  @media (min-width:46rem){
+    .orchard-step{grid-template-columns:1.12fr .88fr;gap:clamp(1.5rem,4vw,4.5rem);}
+  }
+  @media (min-width:60rem) and (min-height:38rem) and (prefers-reduced-motion:no-preference){
+    .orchard-chapters[data-sticky-chapters] .orchard-timeline{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(0,1fr);gap:clamp(2.2rem,6vw,7rem);align-items:start;}
+    [data-sticky-chapters] .orchard-stage{display:block;position:sticky;top:clamp(5.3rem,11svh,8.3rem);}
+    [data-sticky-chapters] .orchard-plate{position:relative;height:clamp(21rem,58svh,46rem);overflow:hidden;background:#4b4b30;}
+    [data-sticky-chapters] .orchard-frame{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.045);transition:opacity .65s var(--orchard-ease),transform .8s var(--orchard-ease);}
+    [data-sticky-chapters] .orchard-frame.is-current{opacity:1;transform:scale(1);}
+    [data-sticky-chapters] .orchard-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--crop);}
+    [data-sticky-chapters] .orchard-image-mark{position:absolute;bottom:.8rem;left:.8rem;background:#302318;color:#fffaef;padding:.4rem .65rem;font:italic 1rem/1.2 var(--orchard-serif);}
+    [data-sticky-chapters] .orchard-rail{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,9.7rem);align-items:center;gap:.8rem;margin-top:.9rem;font-size:.72rem;color:#505939;letter-spacing:.06em;}
+    [data-sticky-chapters] .orchard-stage-index{font-variant-numeric:tabular-nums;}
+    [data-sticky-chapters] .orchard-stage-caption{text-align:right;}
+    [data-sticky-chapters] .orchard-progress{display:block;height:2px;background:#82745245;}
+    [data-sticky-chapters] .orchard-progress span{display:block;height:2px;background:#926200;transform:scaleX(var(--chapter-progress,0));transform-origin:left;}
+    [data-sticky-chapters] .orchard-step{display:flex;align-items:center;min-height:clamp(18rem,56svh,34rem);margin:0;}
+    [data-sticky-chapters] .orchard-inline-image{display:none;}
+  }
+  @media(prefers-reduced-motion:reduce){.orchard-link,.orchard-link span{transition:none;}}
+</style>

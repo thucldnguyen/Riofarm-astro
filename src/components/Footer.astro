@@ -1,10 +1,20 @@
 ---
+const { orchard = false } = Astro.props;
 const currentYear = new Date().getFullYear();
 
 const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.8041489407865!2d108.1795899743631!3d11.708279741316327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31715bbfbfaa993f%3A0xc88d819f06a65760!2sRio%20macca!5e0!3m2!1sen!2s!4v1701957242833!5m2!1sen!2s";
 ---
 
-<footer class="footer-root">
+<footer class:list={['footer-root', { 'orchard-footer': orchard }]}>
+  {orchard && (
+    <div class="orchard-footer-sign">
+      <p>Rio Macca <em>Lâm Hà</em></p>
+      <svg viewBox="0 0 340 180" fill="none" aria-hidden="true">
+        <path d="M332 12C190 29 126 96 27 171M236 34c-25-25-53-24-76-22 9 26 22 42 49 31M186 60c-35-26-72-20-96-10 17 28 38 42 67 27M132 94c-36-17-72-10-97 6 22 24 45 33 72 13M231 38c-7 27-1 63 19 80 17-35 15-59-4-81M173 70c-4 29 5 55 26 67 13-32 9-54-9-75M117 103c-4 26 5 45 23 58 13-29 10-47-6-67" stroke="currentColor" stroke-width="1.25"/>
+        <circle cx="276" cy="38" r="12" stroke="currentColor" stroke-width="1.25"/><circle cx="295" cy="45" r="10" stroke="currentColor" stroke-width="1.25"/>
+      </svg>
+    </div>
+  )}
   <div class="container" style="padding-top:2.5rem;padding-bottom:2rem;">
     <div class="footer-grid">
       <!-- Contact info -->
@@ -44,11 +54,14 @@ const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.80414
           referrerpolicy="no-referrer-when-downgrade"
           title="Bản đồ Rio Macca Lâm Hà"
         ></iframe>
+        {orchard && (
+          <a class="orchard-map-link" href="https://www.google.com/maps/search/?api=1&query=Rio+Macca+L%C3%A2m+H%C3%A0" target="_blank" rel="noopener noreferrer">Mở bản đồ Rio Macca</a>
+        )}
       </div>
     </div>
   </div>
 
-  <div style="border-top:1px solid #333;padding:1rem 0;text-align:center;color:#aaa;font-size:0.85rem;">
+  <div class="footer-credit" style="border-top:1px solid #333;padding:1rem 0;text-align:center;color:#aaa;font-size:0.85rem;">
     <div class="container">
       <span>
         {currentYear} © Rio Farm. Built by{' '}

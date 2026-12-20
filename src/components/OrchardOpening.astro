@@ -1,0 +1,189 @@
+---
+const videoTitle = 'Rio Macca - Hạt macadamia Lâm Hà';
+---
+<section class="orchard-hero hero-root" aria-labelledby="orchard-home-title" data-orchard-hero>
+  <div class="orchard-landscape">
+    <picture>
+      <source type="image/avif" media="(max-width: 640px)" srcset="/orchard/orchard-portrait.avif" />
+      <source type="image/avif" media="(min-width: 641px)" srcset="/orchard/orchard-medium.avif 960w, /orchard/orchard-wide.avif 1477w" sizes="100vw" />
+      <source media="(max-width: 640px)" srcset="/orchard/orchard-portrait.webp" />
+      <img class="hero-image" src="/orchard/orchard-wide.webp"
+        srcset="/orchard/orchard-medium.webp 960w, /orchard/orchard-wide.webp 1477w" sizes="100vw"
+        alt="Vườn macadamia Rio Farm Lâm Hà" width="1477" height="743" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="orchard-light"></div>
+  </div>
+  <div class="orchard-hero-inner">
+    <p class="orchard-eyebrow"><span></span> Lâm Hà · Lâm Đồng</p>
+    <h1 class="hero-title" id="orchard-home-title"><span class="hero-mask"><span>Rio Macca</span></span> <em class="hero-mask"><span>Lâm Hà</span></em></h1>
+    <div class="orchard-actions">
+      <p>Nông sản sạch từ vùng cao nguyên</p>
+      <a href="#san-pham" class="btn-primary">Khám phá sản phẩm <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+    </div>
+  </div>
+  <a href="#ve-chung-toi" class="orchard-scroll">
+    <span>Khám phá câu chuyện</span>
+    <svg width="18" height="24" viewBox="0 0 18 24" fill="none" aria-hidden="true"><path d="M9 2v18m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.4"/></svg>
+  </a>
+  <span class="orchard-hero-folio" aria-hidden="true">01 / 07</span>
+</section>
+
+<section class="orchard-people" id="ve-chung-toi" aria-labelledby="people-title">
+  <div class="orchard-people-copy" data-orchard-quote>
+    <h2 class="orchard-eyebrow" id="people-title"><span></span> Về Chúng Tôi</h2>
+    <blockquote><span>“Rio Macca là doanh nghiệp cung cấp hạt macadamia sấy</span> <span>hàng đầu Lâm Hà - Lâm Đồng.”</span></blockquote>
+    <figure class="orchard-sorting">
+      <img src="/orchard/farm-sorting.webp" alt="Đội ngũ Rio Macca phân loại hạt tại cơ sở" width="700" height="933" loading="lazy" decoding="async" />
+    </figure>
+  </div>
+  <figure class="orchard-film">
+    <a href="https://www.youtube.com/watch?v=BUKddHPS3pk" data-orchard-film aria-label={videoTitle}>
+      <img src="/orchard/farm-people.webp" srcset="/orchard/farm-people-small.webp 480w, /orchard/farm-people.webp 960w"
+        sizes="(max-width: 760px) 90vw, 46vw" alt="Người làm việc tại Rio Macca bên khay hạt mắc ca" width="960" height="1280" loading="lazy" decoding="async" fetchpriority="low" />
+      <span class="orchard-film-play" aria-hidden="true"><svg width="26" height="28" viewBox="0 0 26 28" fill="none"><path d="M7 4 23 14 7 24V4Z" fill="currentColor"/></svg></span>
+    </a>
+    <figcaption><span>02 / 07</span><span>{videoTitle}</span></figcaption>
+  </figure>
+</section>
+
+<dialog class="orchard-film-dialog" aria-label={videoTitle}>
+  <form method="dialog"><button aria-label="Đóng video" autofocus>×</button></form>
+  <div data-orchard-player></div>
+</dialog>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-orchard-hero]');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero) {
+    let queued = false;
+    function syncHero() {
+      queued = false;
+      if (!hero) return;
+      const height = hero.offsetHeight;
+      const y = Math.max(window.scrollY, 0);
+      document.body.toggleAttribute('data-orchard-solid', y > height - 132);
+      if (preference.matches || (y > height && hero.dataset.settled)) return;
+      const p = Math.min(y / Math.max(height * .77, 1), 1);
+      const inset = Math.min(window.innerWidth * .035, 60);
+      hero.style.setProperty('--hero-cut', `${(inset * p).toFixed(2)}px`);
+      hero.style.setProperty('--hero-round', `${(20 * p).toFixed(2)}px`);
+      hero.style.setProperty('--hero-drift', `${(43 * p).toFixed(2)}px`);
+      hero.style.setProperty('--hero-text-drift', `${(-24 * p).toFixed(2)}px`);
+      if (p === 1) hero.dataset.settled = 'true';
+      else delete hero.dataset.settled;
+    }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(syncHero); } }
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', () => { delete hero.dataset.settled; queue(); }, { passive: true });
+    preference.addEventListener('change', queue);
+    syncHero();
+  }
+  const quote = document.querySelector('[data-orchard-quote]');
+  if (quote && 'IntersectionObserver' in window && !preference.matches) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      quote.classList.add('orchard-quote-arrive');
+      observer.disconnect();
+    }, { threshold: .3 });
+    observer.observe(quote);
+  }
+
+  const film = document.querySelector<HTMLAnchorElement>('[data-orchard-film]');
+  const dialog = document.querySelector<HTMLDialogElement>('.orchard-film-dialog');
+  const player = dialog?.querySelector('[data-orchard-player]');
+  if (film && dialog && player && typeof dialog.showModal === 'function') {
+    film.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = film.getAttribute('aria-label') || 'Video Rio Macca';
+      frame.src = 'https://www.youtube-nocookie.com/embed/BUKddHPS3pk?playsinline=1';
+      frame.allow = 'encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(frame);
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => { player.replaceChildren(); film.focus(); });
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  }
+</script>
+
+<style>
+  .orchard-hero.hero-root {
+    display: grid; justify-content: stretch; align-items: end; isolation: isolate;
+    min-height: max(610px, 94svh);
+    margin: 0; width: 100%; overflow: clip; color: #fffaf0;
+    background: #fffaf0;
+  }
+  .orchard-landscape { position: absolute; inset: 0; z-index: -1; clip-path: inset(var(--hero-cut,0px) round var(--hero-round,0px)); background: #4e4d2d; overflow: hidden; }
+  .orchard-landscape picture { position: absolute; inset: -45px 0; transform: translateY(var(--hero-drift,0px)); }
+  .orchard-landscape .hero-image {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position: 53% 46%;
+    animation: orchard-settle .95s var(--rio-ease) backwards;
+  }
+  .orchard-light { position:absolute; inset:0; background: linear-gradient(0deg,#211a10b8 1%,#28211236 40%,transparent 64%), linear-gradient(90deg,#221b12b8 0%,#221b1270 27%,#32261710 64%,transparent),linear-gradient(180deg,#20170f70,transparent 21%); }
+  .orchard-hero-inner { width: min(100%, 104rem); margin-inline:auto; padding: 8rem clamp(1.6rem,7vw,8rem) clamp(5.8rem,12vh,9rem); transform: translateY(var(--hero-text-drift,0px)); }
+  .orchard-eyebrow { display:flex; align-items:center; gap:.75rem; font-size:.71rem; font-weight:600; letter-spacing:.17em; text-transform:uppercase; }
+  .orchard-eyebrow span { height:1px; width:2.6rem; background:currentColor; opacity:.8; }
+  .orchard-hero-inner .orchard-eyebrow { color:#ffe384; margin-bottom:1rem; }
+  .orchard-hero-inner .hero-title {
+    font: 600 clamp(4.1rem,11.25vw,12.2rem)/.89 var(--rio-serif); letter-spacing:-.066em;
+    color:#fffaef; text-shadow:none; margin:0 0 clamp(.8rem,2.2vh,1.5rem); text-wrap:initial;
+  }
+  .hero-mask { display:block; overflow:hidden; padding-block:.13em .15em; margin-block:-.13em -.15em; }
+  .hero-mask > span { display:block; animation: orchard-title .83s var(--rio-ease) both; }
+  .hero-mask:nth-of-type(2) > span, em.hero-mask > span { animation-delay:.085s; }
+  em.hero-mask { color:#ffe184; font-weight:600; }
+  .orchard-actions { animation: orchard-in .62s .18s var(--rio-ease) both; }
+  .orchard-actions p { font-size:clamp(.99rem,1.8vw,1.25rem); margin: 0 0 1.05rem; }
+  .orchard-actions .btn-primary { display:inline-flex; align-items:center; gap:1.35rem; padding-inline:1.25rem; min-height:48px; }
+  .orchard-actions .btn-primary span { transition:transform .26s var(--rio-ease); }
+  .orchard-actions .btn-primary:hover span { transform:translate(.15rem,-.15rem); }
+  .orchard-scroll { position:absolute; bottom:1.35rem; right:clamp(1.6rem,7vw,8rem); display:flex; align-items:center; gap:.65rem; padding:.3rem 0; font-size:.74rem; }
+  .orchard-scroll svg { animation: orchard-arrow 1s .6s var(--rio-ease) 2; }
+  .orchard-hero-folio { position:absolute; left:clamp(1.6rem,7vw,8rem); bottom:1.65rem; font-size:.70rem; letter-spacing:.15em; color:#ffe184; }
+  .orchard-hero :focus-visible { outline-color:#ffe184; }
+  @keyframes orchard-settle { from { transform:scale(1.06); } }
+  @keyframes orchard-title { from { transform:translateY(112%); } }
+  @keyframes orchard-in { from { opacity:.65; transform:translateY(12px); } }
+  @keyframes orchard-arrow { 50% { transform:translateY(4px); } }
+
+  .orchard-people { width:min(100%,104rem); margin-inline:auto; padding:clamp(4rem,10vw,10rem) clamp(1.25rem,7vw,8rem); display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,8vw,9rem); scroll-margin-top:72px; }
+  .orchard-people .orchard-eyebrow { color:#58613a; margin-bottom:1.4rem; }
+  .orchard-people blockquote { font:500 clamp(1.95rem,4vw,4.1rem)/1.13 var(--rio-serif); letter-spacing:-.035em; text-wrap:balance; max-width:24ch; }
+  .orchard-people blockquote span:last-child { color:#58613a; font-style:italic; }
+  .orchard-quote-arrive blockquote span { animation: orchard-in .67s var(--rio-ease) backwards; }
+  .orchard-quote-arrive blockquote span:last-child { animation-delay:.12s; }
+  .orchard-sorting { width:min(38%,9.5rem); margin:2rem 0 0 auto; }
+  .orchard-sorting img { display:block; aspect-ratio:1; width:100%; object-fit:cover; }
+  .orchard-film a { display:block; position:relative; overflow:hidden; background:#4e5735; }
+  .orchard-film img { display:block; width:100%; aspect-ratio: .95; object-fit:cover; object-position:50% 53%; transition:transform .55s var(--rio-ease); }
+  .orchard-film a:is(:hover,:focus-visible) img { transform:scale(1.04); }
+  .orchard-film-play { display:grid; place-items:center; position:absolute; left:50%; top:50%; width:clamp(3.2rem,7vw,5.5rem); aspect-ratio:1; background:var(--gold); border-radius:50%; color:#302318; transform:translate(-50%,-50%); transition:background .2s; }
+  .orchard-film a:hover .orchard-film-play { background:#ffe184; }
+  .orchard-film figcaption { display:flex; justify-content:space-between; gap:1rem; margin-top:.7rem; font-size:.72rem; color:#58613a; }
+  .orchard-film-dialog { position:fixed; inset:0; margin:auto; width:min(92vw,64rem); max-width:none; max-height:88svh; background:#241b13; color:#fffaf0; border:0; padding:.6rem; }
+  .orchard-film-dialog::backdrop { background:#1e160ed9; }
+  .orchard-film-dialog form { display:flex; justify-content:flex-end; }
+  .orchard-film-dialog button { color:#fffaf0; width:44px; height:44px; font-size:1.55rem; cursor:pointer; }
+  .orchard-film-dialog [data-orchard-player] { aspect-ratio:16/9; }
+  .orchard-film-dialog :global(iframe) { width:100%; height:100%; border:0; display:block; }
+  @media(max-width: 760px) {
+    .orchard-hero.hero-root { min-height:max(550px, 94svh); }
+    .orchard-landscape .hero-image { object-position:57% 54%; }
+    .orchard-light { background:linear-gradient(0deg,#231b13e6 0%,#241b12a6 27%,#221b1230 66%,transparent),linear-gradient(180deg,#241b138c 0%,transparent 25%); }
+    .orchard-hero-inner { padding:8rem 1.32rem 6.3rem; }
+    .orchard-hero-inner .hero-title { font-size:clamp(3.35rem,13.2vw,6.3rem); margin-bottom:1.32rem; }
+    .orchard-scroll { bottom:1rem; right:1.3rem; }
+    .orchard-hero-folio { bottom:1.4rem; left:1.3rem; }
+    .orchard-people { grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+    .orchard-sorting { display:none; }
+    .orchard-film img { aspect-ratio:1.14; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .orchard-landscape { clip-path:none; }
+    .orchard-landscape picture,.orchard-hero-inner { transform:none; }
+    .orchard-hero *, .orchard-people * { animation:none !important; }
+  }
+</style>

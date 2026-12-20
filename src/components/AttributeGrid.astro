@@ -1,22 +1,22 @@
 ---
 const attributes = [
   {
-    icon: '🌿',
+    icon: 'M4 20c6-1 6-10 15-15M6 15C5 9 8 5 20 4c0 10-4 15-12 14',
     title: 'Tự nhiên 100%',
     description: 'Hạt macadamia được trồng và thu hoạch tự nhiên tại vườn Lâm Hà.',
   },
   {
-    icon: '🏅',
+    icon: 'M8 13 6 21l6-3 6 3-2-8M12 3l2 2h3v3l2 2-2 2v3h-3l-2 2-2-2H7v-3l-2-2 2-2V5h3z',
     title: 'OCOP 3 Sao',
     description: 'Sản phẩm đạt chứng nhận OCOP 3 sao và an toàn vệ sinh thực phẩm.',
   },
   {
-    icon: '🚚',
+    icon: 'M3 6h12v12H3zM15 10h4l3 4v4h-7M6 18a2 2 0 1 0 4 0m7 0a2 2 0 1 0 4 0',
     title: 'Ship toàn quốc',
     description: 'Giao hàng nhanh chóng đến tận cửa trên toàn quốc.',
   },
   {
-    icon: '🏷️',
+    icon: 'M3 5h8l10 10-6 6L3 9V5Zm4 3h.01',
     title: 'Giá tốt nhất',
     description: 'Mua trực tiếp từ trang trại, không qua trung gian.',
   },
@@ -26,7 +26,9 @@ const attributes = [
 <div class="attribute-grid">
   {attributes.map((attr) => (
     <div class="attribute-item">
-      <div class="attribute-icon">{attr.icon}</div>
+      <div class="attribute-icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d={attr.icon} /></svg>
+      </div>
       <h5 class="attribute-title">{attr.title}</h5>
       <p class="attribute-desc">{attr.description}</p>
     </div>
@@ -40,7 +42,9 @@ const attributes = [
   }
 
   .attribute-icon {
-    font-size: 2.5rem;
+    display: grid;
+    place-items: center;
+    color: #58613a;
     margin-bottom: 0.75rem;
   }
 

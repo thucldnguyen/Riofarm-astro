@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import VideoPlayer from '../components/VideoPlayer.astro';
-import ProductCollectionGrid from '../components/ProductCollectionGrid.astro';
-import BlogPreviewGrid from '../components/BlogPreviewGrid.astro';
+import OrchardOpening from '../components/OrchardOpening.astro';
+import OrchardChapters from '../components/OrchardChapters.astro';
+import OrchardCollection from '../components/OrchardCollection.astro';
+import OrchardJournal from '../components/OrchardJournal.astro';
+import OrchardCommunity from '../components/OrchardCommunity.astro';
+import '../styles/orchard.css';
 import ContactForm from '../components/ContactForm.astro';
 import AttributeGrid from '../components/AttributeGrid.astro';
-import FarmGallery from '../components/FarmGallery.astro';
 import { blogPosts } from '../data/blog';
 
 const featuredPosts = blogPosts.slice(0, 3);
@@ -47,219 +48,24 @@ const orgJsonLd = {
   ogImage="/macca_farm.jpg"
   jsonLd={orgJsonLd}
   noPaddingBottom={true}
-  mainClass="rio-home"
+  mainClass="orchard-home"
 >
-  <!-- Hero -->
-  <Hero
-    variant="primary"
-    image="/macca_farm.jpg"
-    imageAlt="Vườn macadamia Rio Farm Lâm Hà"
-    title="Rio Macca Lâm Hà"
-    subtitle="Nông sản sạch từ vùng cao nguyên"
-    ctaText="Khám phá sản phẩm"
-    ctaHref="/products"
-    maxWidth="680px"
-    priority={true}
-    minHeight="460px"
-  />
+  <OrchardOpening />
+  <OrchardChapters />
+  <OrchardCollection />
+  <OrchardJournal posts={featuredPosts} />
+  <OrchardCommunity />
 
-  <!-- Quote Section -->
-  <section class="quote-section">
-    <div class="container-narrow">
-      <p class="quote-title">Về Chúng Tôi</p>
-      <blockquote class="quote-text">
-        "Rio Macca là doanh nghiệp cung cấp hạt macadamia sấy hàng đầu Lâm Hà - Lâm Đồng."
-      </blockquote>
+  <section class="orchard-contact" aria-labelledby="orchard-contact-title">
+    <div class="orchard-contact-copy">
+      <p class="orchard-section-mark">07 / 07 · Lâm Hà, Lâm Đồng</p>
+      <h2 id="orchard-contact-title">Liên hệ <em>Rio Macca</em></h2>
+      <a href="https://zalo.me/0977742047" target="_blank" rel="noopener noreferrer">Nhắn Zalo <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+      <a href="tel:0977742047">0977742047</a>
     </div>
+    <ContactForm formName="home-contact" />
   </section>
-
-  <!-- Video Section -->
-  <section class="section-pad">
-    <div class="container">
-      <VideoPlayer videoId="BUKddHPS3pk" title="Rio Macca - Hạt macadamia Lâm Hà" />
-    </div>
-  </section>
-
-  <!-- Products Section -->
-  <section class="section-pad">
-    <div class="container">
-      <h2 class="section-title">Sản Phẩm</h2>
-      <p class="section-subtitle">Khám phá các sản phẩm nông sản sạch từ Rio Farm</p>
-      <ProductCollectionGrid />
-    </div>
-  </section>
-
-  <!-- Blog Preview Section -->
-  <section class="section-pad rio-blog-section">
-    <div class="container">
-      <h2 class="section-title">Blog Rio Macca</h2>
-      <p class="section-subtitle">Những bài viết mới nhất về Rio Macca</p>
-      <BlogPreviewGrid posts={featuredPosts} />
-      <div style="text-align:center;margin-top:2rem;">
-        <a href="/blog" class="btn-primary">Xem tất cả bài viết</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Hero 2 - Food Safety -->
-  <Hero
-    variant="secondary"
-    image="/antoanthucpham.webp"
-    imageAlt="An toàn thực phẩm Rio Macca Lâm Hà"
-    title="Nói không với hàng kém vệ sinh"
-    subtitle="Vệ sinh an toàn thực phẩm là ưu tiên hàng đầu của Rio Macca Lâm Hà."
-    ctaText="Mua Ngay"
-    ctaHref="/product/macca"
-    maxWidth="660px"
-    priority={false}
-    minHeight="450px"
-  />
-
-  <!-- Social Grid -->
-  <section class="section-pad">
-    <div class="container">
-      <h2 class="section-title">Rio Macca</h2>
-      <p class="section-subtitle">Hãy tag chúng tôi trên social media: @riofarm</p>
-      <FarmGallery />
-    </div>
-  </section>
-
-  <!-- Testimonials Section -->
-  <section class="section-pad testimonials-section">
-    <div class="container">
-      <h2 class="section-title">Khách Hàng Nói Gì?</h2>
-      <p class="section-subtitle">Những chia sẻ thật từ khách hàng đã mua và thưởng thức sản phẩm Rio Farm</p>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Mít ngon lắm em. Bọn nhà chị ăn hết 2 cân rồi kk 😂"</p>
-          <p class="testimonial-author">— <strong>Chị Lan</strong>, TP.HCM</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Mang về cho mẹ ăn ké mà mẹ với các mợ ăn hết sạch của e 😅"</p>
-          <p class="testimonial-author">— <strong>Bạn Ngọc</strong>, Hà Nội</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Ghiền mít nhà em rồi. Đà Lạt có ai bán không?"</p>
-          <p class="testimonial-author">— <strong>Chị Thu</strong>, Đà Lạt</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Mít này ăn ngon lắm á, nhận hàng nhanh nữa!"</p>
-          <p class="testimonial-author">— <strong>Bạn Hương</strong>, Cần Thơ</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Hạt macca thơm bùi, đóng gói sạch sẽ. Mua lần 2 rồi vẫn thấy ok!"</p>
-          <p class="testimonial-author">— <strong>Anh Minh</strong>, Đà Nẵng</p>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <p class="testimonial-quote">"Shop giao hàng siêu nhanh, hạt còn mới lắm. Sẽ ủng hộ dài dài 🙏"</p>
-          <p class="testimonial-author">— <strong>Chị Mai</strong>, Hải Phòng</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <style>
-    .testimonials-section {
-      background: linear-gradient(135deg, #fffbf0 0%, #fff8e8 100%);
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    @media (max-width: 900px) {
-      .testimonials-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .testimonials-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .testimonial-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 1.75rem 1.5rem;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-      border: 1px solid #f5e9cc;
-      position: relative;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .testimonial-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.11);
-    }
-
-    .testimonial-card::before {
-      content: '\201C';
-      position: absolute;
-      top: -12px;
-      left: 20px;
-      font-size: 4rem;
-      color: var(--gold);
-      line-height: 1;
-      font-family: Georgia, serif;
-    }
-
-    .testimonial-stars {
-      color: #f5c518;
-      font-size: 1.1rem;
-      letter-spacing: 2px;
-      margin-bottom: 0.75rem;
-    }
-
-    .testimonial-quote {
-      font-size: 0.97rem;
-      color: #3a3a3a;
-      line-height: 1.65;
-      margin-bottom: 1rem;
-      font-style: italic;
-    }
-
-    .testimonial-author {
-      font-size: 0.88rem;
-      color: #888;
-    }
-
-    .testimonial-author strong {
-      color: #555;
-    }
-  </style>
-
-  <!-- Contact Form -->
-  <ContactForm formName="home-contact" />
-
-  <!-- Attribute Grid -->
-  <section style="padding:2rem 0;">
-    <div class="container">
-      <AttributeGrid />
-    </div>
+  <section class="orchard-values">
+    <AttributeGrid />
   </section>
 </BaseLayout>
-
-<script>
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const reveal = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
-          target.classList.add('rio-reveal-in');
-          reveal.unobserve(target);
-        }
-      }
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.rio-home :is(.section-title, .quote-text, .testimonial-card, .rio-film-image)').forEach((element) => reveal.observe(element));
-  }
-</script>

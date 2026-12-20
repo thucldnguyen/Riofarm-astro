@@ -151,22 +151,22 @@ body .blog-preview-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%
   }
 }
 
-body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary) {
+body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary):not(.orchard-hero) {
   width: min(100% - clamp(1.5rem,5vw,5rem),1400px);
   margin: 1rem auto 0;
   border-radius: clamp(20px,4vw,42px);
   min-height: clamp(17rem,38vw,30rem) !important;
   isolation: isolate;
 }
-body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary) .hero-overlay {
+body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary):not(.orchard-hero) .hero-overlay {
   background: linear-gradient(90deg,#23170ddd,#23170d70);
 }
-body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary) .hero-content {
+body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary):not(.orchard-hero) .hero-content {
   margin-right: auto;
   text-align: left;
   padding: clamp(1.5rem,5vw,5rem);
 }
-body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary) .hero-title {
+body .main-content > .hero-root:not(.rio-primary):not(.rio-secondary):not(.orchard-hero) .hero-title {
   font: 700 clamp(2.1rem,5.15vw,4.75rem)/1.04 var(--rio-serif);
   letter-spacing: -.04em;
   text-wrap: balance;

@@ -18,11 +18,12 @@ test('farm gallery opens the existing photograph and restores focus', async ({ p
 test('no-motion preference leaves the existing hero and product links usable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const hero = page.locator('.rio-primary');
+  const hero = page.locator('.orchard-hero');
   await expect(hero.getByRole('heading', { name: 'Rio Macca Lâm Hà' })).toBeVisible();
-  await expect(hero.getByRole('heading')).toHaveCSS('animation-duration', '1e-05s');
+  await expect(hero.locator('.hero-mask').first().locator('span')).toHaveCSS('animation-name', 'none');
   await hero.getByRole('link', { name: 'Khám phá sản phẩm' }).click();
-  await expect(page.getByRole('heading', { name: 'Tất cả sản phẩm' })).toBeVisible();
+  await expect(page).toHaveURL(/#san-pham$/);
+  await expect(page.locator('#san-pham').getByRole('heading', { name: 'Sản Phẩm' })).toBeVisible();
   await expect(page.locator('.product-collection-item')).toHaveCount(9);
 });
 
