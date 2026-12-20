@@ -5,7 +5,7 @@ export interface Props {
   posts: BlogPost[];
 }
 const { posts } = Astro.props;
-const master = posts.find(({ slug }) => slug === 'rio-macca-thi-truong-han-quoc') ?? posts[0];
+const master = posts[0];
 const supporting = posts.filter(({ slug }) => slug !== master?.slug);
 const formatDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'UTC' });
 const dateLabel = (iso: string) => formatDate.format(new Date(iso));

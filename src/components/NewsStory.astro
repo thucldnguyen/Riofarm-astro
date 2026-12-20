@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { BlogPost } from '../data/blog';
+import '../styles/orchard-fonts.css';
+
+interface Props {
+  post: BlogPost;
+  width: number;
+  height: number;
+  portrait?: boolean;
+}
+const { post, width, height, portrait = false } = Astro.props;
+const origin = 'https://riofarm.vn';
+const canonical = origin + post.link;
+const dateLabel = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(post.publishDate));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  image: [origin + post.image],
+  datePublished: post.publishDate,
+  inLanguage: 'vi',
+  author: { '@type': 'Organization', name: 'Rio Macca', url: origin },
+  publisher: { '@type': 'Organization', name: 'Rio Farm', url: origin },
+  mainEntityOfPage: canonical,
+};
+---
+<BaseLayout title={post.title + ' | Rio Farm'} description={post.description} {canonical} ogType="article" ogImage={post.image} {jsonLd}>
+  <article class="farm-news">
+    <nav class="news-trail" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog Rio Macca</a>
+    </nav>
+    <header>
+      <p class="news-meta"><span>{post.category}</span><time datetime={post.publishDate}>{dateLabel}</time></p>
+      <h1>{post.title}</h1>
+      <p class="news-deck">{post.excerpt}</p>
+    </header>
+    <figure class:list={['news-hero', portrait && 'news-portrait']}>
+      <img src={post.image} alt={post.alt} {width} {height} fetchpriority="high" decoding="async" />
+    </figure>
+    <div class="blog-content news-copy"><slot /></div>
+    <p class="news-return"><a href="/blog/">← Xem thêm tại Blog Rio Macca</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  .farm-news { width:min(92%, 70rem); margin:auto; padding:clamp(1.5rem,4vw,3.8rem) 0; color:#302318; }
+  .news-trail, header, .news-copy, .news-return { width:min(100%, 46rem); margin-inline:auto; }
+  .news-trail { display:flex; flex-wrap:wrap; gap:.65rem; font-size:.84rem; margin-bottom:1.7rem; }
+  .news-trail a, .news-return a { text-underline-offset:.2em; text-decoration:underline; color:#624812; }
+  .news-meta { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; font-size:.78rem; color:#58613a; margin-bottom:.55rem; }
+  .news-meta span { background:#fff0b8; border-radius:3rem; padding:.3rem .65rem; font-weight:700; }
+  h1 { font:600 clamp(2rem,6vw,4.65rem)/1.12 'Fraunces',Georgia,serif; letter-spacing:-.035em; text-wrap:balance; margin:0; }
+  .news-deck { color:#5d4d3f; font-size:clamp(1.02rem,1.8vw,1.2rem); margin:1.1rem 0 1.65rem; line-height:1.55; }
+  .news-hero { margin:0 auto clamp(1.8rem,5vw,3.2rem); width:min(100%, 58rem); }
+  .news-portrait { width:min(100%, 32rem); }
+  .news-hero img, .news-copy :global(figure img) { display:block; width:100%; height:auto; border-radius: .35rem; }
+  .news-copy :global(figure) { margin:1.65rem 0; }
+  .news-copy :global(figcaption) { margin-top:.45rem; color:#685a4a; font-size:.88rem; }
+  .news-copy :global(a:not(.btn-primary)) { text-underline-offset:.2em; text-decoration:underline; color:#624812; }
+  .news-return { margin-top:2.4rem; padding-top:1rem; border-top:1px solid #e8dfcf; }
+</style>

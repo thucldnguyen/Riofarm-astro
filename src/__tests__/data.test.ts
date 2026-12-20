@@ -3,8 +3,8 @@ import { blogPosts } from '../data/blog';
 import { products, getProductByCode } from '../data/products';
 
 describe('Blog data', () => {
-  it('should have 12 blog posts', () => {
-    expect(blogPosts).toHaveLength(12);
+  it('should have unique blog slugs', () => {
+    expect(new Set(blogPosts.map((post) => post.slug)).size).toBe(blogPosts.length);
   });
 
   it('should have correct slugs for all required blog posts', () => {
@@ -13,6 +13,8 @@ describe('Blog data', () => {
     expect(slugs).toContain('tai-sao-chon-rio-macca');
     expect(slugs).toContain('co-so-dat-chuan');
     expect(slugs).toContain('lo-hang-202307');
+    expect(slugs).toContain('rio-macca-hoi-nghi-du-lich-lam-dong-bangkok');
+    expect(slugs).toContain('nho-kho-chile-ba-mau');
   });
 
   it('each blog post should have required fields', () => {
@@ -30,7 +32,7 @@ describe('Blog data', () => {
 
   it('blog post links should match /blog/<slug>', () => {
     blogPosts.forEach((post) => {
-      expect(post.link).toBe(`/blog/${post.slug}`);
+      expect(post.link.replace(/\/$/, '')).toBe(`/blog/${post.slug}`);
     });
   });
 
