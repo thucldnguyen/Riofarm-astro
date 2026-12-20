@@ -2,60 +2,76 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Thanh toán | Rio Farm" description="Thanh toán đơn hàng Rio Farm" canonical="https://riofarm.vn/checkout">
-  <section class="container" style="padding:2rem 1.5rem 4rem;max-width:980px;">
-    <h1 class="product-name" style="margin-bottom:1rem;">Thanh toán</h1>
-    <div class="split-section" style="padding-top:0;">
-      <div>
-        <form id="checkout-form" class="glass-box" style="padding:1.5rem;max-width:100%;">
-          <div class="form-group"><label class="form-label">Họ tên</label><input class="form-input" required /></div>
-          <div class="form-group"><label class="form-label">Số điện thoại</label><input class="form-input" required /></div>
-          <div class="form-group"><label class="form-label">Địa chỉ nhận hàng</label><textarea class="form-input" rows="3" required></textarea></div>
-          <div class="form-group"><label class="form-label">Ghi chú</label><textarea class="form-input" rows="2"></textarea></div>
-          <button class="btn-primary" style="width:100%;">Xác nhận đặt hàng</button>
-        </form>
-      </div>
-      <div>
-        <div class="surface-card" style="padding:1rem;">
-          <h3 style="margin-bottom:.75rem;">Đơn hàng</h3>
-          <div id="checkout-items"></div>
-          <hr style="margin:.8rem 0;border:none;border-top:1px solid #eee;" />
-          <div style="display:flex;justify-content:space-between;"><strong>Tổng cộng</strong><strong id="checkout-total">0 ₫</strong></div>
+<BaseLayout title="Hỏi mua qua Zalo | Rio Farm" description="Chuẩn bị danh sách sản phẩm để hỏi giá và tình trạng hàng qua Zalo." canonical="https://riofarm.vn/checkout">
+  <section class="container inquiry">
+    <h1 class="product-name">Hỏi mua qua Zalo</h1>
+    <p class="inquiry-intro">Sao chép danh sách sản phẩm, mở Zalo rồi dán và gửi tin nhắn cho Rio Macca. Trang web không tự gửi đơn hàng. Rio Macca sẽ xác nhận giá, tình trạng hàng và phí giao hàng khi trò chuyện.</p>
+    <div class="surface-card inquiry-card">
+      <h2>Sản phẩm đã chọn</h2>
+      <ul id="checkout-items" aria-live="polite"><li>Chưa có sản phẩm để gửi.</li></ul>
+      <div id="inquiry-summary" hidden>
+        <label for="inquiry-message">Tin nhắn để gửi qua Zalo</label>
+        <textarea id="inquiry-message" class="form-input" readonly rows="5"></textarea>
+        <div class="inquiry-actions">
+          <button type="button" class="btn-secondary" id="copy-inquiry">Sao chép tin nhắn</button>
+          <a class="btn-primary" href="https://zalo.me/0977742047" target="_blank" rel="noopener noreferrer">Mở Zalo</a>
         </div>
+        <p id="inquiry-status" role="status"></p>
       </div>
+      <noscript><p>Bạn có thể <a href="https://zalo.me/0977742047">nhắn trực tiếp qua Zalo</a> để hỏi mua.</p></noscript>
+      <div class="inquiry-nav"><a href="/cart/">Về giỏ hàng</a><a href="/products/">Xem sản phẩm</a></div>
     </div>
   </section>
 </BaseLayout>
-
+<style>
+  .inquiry { max-width: 45rem; padding: clamp(2rem,6vw,4rem) 1rem; }
+  .inquiry-intro { color: var(--text-secondary); margin: .65rem 0 1.2rem; }
+  .inquiry-card { padding: clamp(1rem,3vw,1.65rem); display:grid; gap: .8rem; }
+  .inquiry-card h2 { font-size: 1.2rem; font-weight: 700; }
+  .inquiry-card ul { margin-left: 1.35rem; overflow-wrap: anywhere; }
+  .inquiry-card li { list-style: disc; }
+  .inquiry-card label { display: block; margin-bottom: .4rem; font-weight: 650; }
+  #inquiry-message { width: 100%; resize: vertical; }
+  .inquiry-actions, .inquiry-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .7rem; }
+  .inquiry-nav a { text-decoration: underline; text-underline-offset: .18em; }
+  #inquiry-status:not(:empty) { margin-top: .65rem; }
+</style>
 <script>
-  import { escapeCartText } from "../lib/cart-display";
-  const itemsEl = document.getElementById('checkout-items');
-  const totalEl = document.getElementById('checkout-total');
-  const formEl = document.getElementById('checkout-form');
-
-  function renderCheckout() {
-    if (!window.RioCart || !itemsEl || !totalEl) return;
-    const items = window.RioCart.getCart();
-    const { cartTotal } = window.RioCart.getSummary();
-    if (!items.length) {
-      itemsEl.innerHTML = '<p style="color:var(--text-secondary)">Giỏ hàng trống. <a href="/" style="color:var(--gold)">Mua sắm ngay</a></p>';
-      totalEl.textContent = window.RioCart.formatPrice(0);
-      return;
-    }
-
-    itemsEl.innerHTML = items.map((i) => `<div style="display:flex;justify-content:space-between;margin:.4rem 0;"><span>${escapeCartText(i.name)} × ${escapeCartText(i.quantity)}</span><span>${window.RioCart.formatPrice(Number(i.price) * i.quantity)}</span></div>`).join('');
-    totalEl.textContent = window.RioCart.formatPrice(cartTotal);
+  const container = document.getElementById('inquiry-summary');
+  const list = document.getElementById('checkout-items');
+  const message = document.querySelector<HTMLTextAreaElement>('#inquiry-message');
+  const status = document.getElementById('inquiry-status');
+  const copyButton = document.getElementById('copy-inquiry');
+  function renderInquiry() {
+    if (!container || !list || !message || !window.RioCart) return;
+    const lines = window.RioCart.getCart().flatMap((item) => {
+      if (!item || typeof item.name !== 'string' || !item.name.trim()) return [];
+      const quantity = Number(item.quantity);
+      if (!Number.isSafeInteger(quantity) || quantity < 1) return [];
+      return [`${item.name.replace(/[\r\n]+/g, ' ').trim()} × ${quantity}`];
+    });
+    list.replaceChildren(...(lines.length ? lines : ['Giỏ hàng đang trống.']).map((line) => {
+      const row = document.createElement('li');
+      row.textContent = line;
+      return row;
+    }));
+    container.hidden = lines.length === 0;
+    message.value = lines.length ? ['Chào Rio Macca, cho mình hỏi giá và tình trạng hàng:', ...lines.map(line => `• ${line}`)].join('\n') : '';
+    if (status) status.textContent = '';
   }
-
-  formEl?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!window.RioCart) return;
-    if (!window.RioCart.getCart().length) return;
-    alert('Cảm ơn bạn! Đơn hàng đã được ghi nhận. Rio Farm sẽ liên hệ sớm nhất.');
-    window.RioCart.clearCart();
-    window.location.href = '/';
+  copyButton?.addEventListener('click', async () => {
+    if (!message?.value || !status) return;
+    try {
+      await navigator.clipboard.writeText(message.value);
+      status.textContent = 'Đã sao chép. Hãy mở Zalo, dán và gửi tin nhắn cho Rio Macca.';
+    } catch {
+      message.focus();
+      message.select();
+      status.textContent = 'Hãy sao chép phần văn bản đang được chọn rồi dán vào Zalo.';
+    }
   });
-
-  window.addEventListener('cart:updated', renderCheckout);
-  window.addEventListener('DOMContentLoaded', renderCheckout);
+  renderInquiry();
+  window.addEventListener('cart:updated', renderInquiry);
+  window.addEventListener('storage', renderInquiry);
+  window.addEventListener('pageshow', renderInquiry);
 </script>

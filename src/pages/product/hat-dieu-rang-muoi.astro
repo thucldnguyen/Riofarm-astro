@@ -14,21 +14,13 @@ const jsonLd = {
     '@type': 'Brand',
     name: 'Rio Farm',
   },
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    seller: {
-      '@type': 'Organization',
-      name: 'Rio Farm',
-    },
-  },
 };
 ---
 
 <BaseLayout
   title="Hạt Điều Rang Muối | Rio Farm"
   description="Hạt điều rang muối RIO - 99.9% hạt điều tự nhiên, 1% muối. Đóng hộp 500gr, HSD 6 tháng."
-  canonical="https://riofarm.vn/product/hat-dieu-rang-muoi"
+  canonical="https://riofarm.vn/product/hat-dieu-rang-muoi/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -117,7 +109,7 @@ const jsonLd = {
 
         <div class="product-actions">
           <button id="add-to-cart" class="btn-secondary" style="width:100%;">Thêm vào giỏ</button>
-          <button id="buy-now" class="btn-primary" style="width:100%;">Mua ngay</button>
+          <button id="buy-now" class="btn-primary" style="width:100%;">Hỏi mua qua Zalo</button>
         </div>
         <p id="cart-feedback" style="font-size:0.9rem;color:var(--gold-dark);margin-top:0.75rem;"></p>
       </div>
@@ -149,7 +141,7 @@ const jsonLd = {
       const qty = Math.max(1, Number(qtyEl?.value || 1));
       window.RioCart.addToCart(productData, qty);
       if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-      if (redirectToCheckout) window.location.href = '/checkout';
+      if (redirectToCheckout) window.location.href = '/checkout/';
     }
 
     addBtn?.addEventListener('click', () => addToCart(false));

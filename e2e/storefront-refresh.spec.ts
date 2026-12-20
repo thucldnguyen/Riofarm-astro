@@ -28,7 +28,7 @@ test('no-motion preference leaves the existing hero and product links usable', a
 });
 
 test('key storefront routes fit the viewport', async ({ page }) => {
-  for (const path of ['/', '/products', '/product/macca', '/blog', '/blog/khoi-nghiep-rio-macca', '/contact-us', '/cart', '/checkout']) {
+  for (const path of ['/', '/products/', '/product/macca/', '/blog/', '/blog/khoi-nghiep-rio-macca/', '/contact-us/', '/cart/', '/checkout/']) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBeTruthy();

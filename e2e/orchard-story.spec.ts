@@ -31,7 +31,7 @@ test('signature stage advances through exactly three chapters or uses inline ima
     await expect(story.locator('.orchard-stage')).not.toBeVisible();
     for (let i = 0; i < 3; ++i) await expect(chapters.nth(i).locator('img')).toBeVisible();
   }
-  await expect(chapters.last().getByRole('link')).toHaveAttribute('href', '/product/macca');
+  await expect(chapters.last().getByRole('link')).toHaveAttribute('href', '/product/macca/');
 });
 
 test('video is click-to-load and releases its frame when closed', async ({ page }) => {

@@ -11,37 +11,37 @@ const pageSeoData = {
   blog: {
     title: 'Blog Rio Macca | Tin tức & Kiến thức về macadamia',
     description: 'Đọc các bài viết mới nhất về hạt macadamia, cơ sở sản xuất Rio Macca, và những câu chuyện từ nông trại Lâm Hà.',
-    canonical: 'https://riofarm.vn/blog',
+    canonical: 'https://riofarm.vn/blog/',
     ogType: 'website',
   },
   contactUs: {
     title: 'Liên Hệ Rio Farm | Thương hiệu uy tín từ 2021',
     description: 'Liên hệ với Rio Farm Lâm Hà để đặt hàng hạt macadamia sấy cao cấp. Địa chỉ: Thôn Đoàn Kết, xã Đan Phượng, huyện Lâm Hà, tỉnh Lâm Đồng.',
-    canonical: 'https://riofarm.vn/contact-us',
+    canonical: 'https://riofarm.vn/contact-us/',
     ogType: 'website',
   },
   support: {
     title: 'Hỗ Trợ Khách Hàng | Rio Farm',
     description: 'Tìm kiếm thông tin hỗ trợ, chính sách vận chuyển, đổi trả hàng và các câu hỏi thường gặp của Rio Farm.',
-    canonical: 'https://riofarm.vn/support',
+    canonical: 'https://riofarm.vn/support/',
     ogType: 'website',
   },
   productMacca: {
     title: 'Hạt macadamia sấy cao cấp | Rio Farm',
     description: 'Hạt macadamia sấy cao cấp Rio Macca - Nguồn gốc Lâm Hà, Lâm Đồng. Đóng gói hút chân không, giữ nguyên hương vị và dưỡng chất.',
-    canonical: 'https://riofarm.vn/product/macca',
+    canonical: 'https://riofarm.vn/product/macca/',
     ogType: 'product',
   },
   productMaccaOil: {
     title: 'Dầu Macca | Rio Farm',
     description: 'Dầu macadamia ép lạnh Rio Farm - Giàu omega, tốt cho tim mạch. Sản xuất tại Lâm Hà, Lâm Đồng.',
-    canonical: 'https://riofarm.vn/product/macca-oil',
+    canonical: 'https://riofarm.vn/product/macca-oil/',
     ogType: 'product',
   },
   productMixNuts: {
     title: 'Hạt Mix | Rio Farm',
     description: 'Hỗn hợp hạt dinh dưỡng Rio Farm - Kết hợp macadamia và các loại hạt khác, giàu dinh dưỡng và thơm ngon.',
-    canonical: 'https://riofarm.vn/product/mix-nuts',
+    canonical: 'https://riofarm.vn/product/mix-nuts/',
     ogType: 'product',
   },
   notFound: {
@@ -52,25 +52,25 @@ const pageSeoData = {
   blogCauChuyen: {
     title: 'Câu chuyện sản phẩm: Hạt macca sấy khô | Rio Farm Blog',
     description: 'Khám phá câu chuyện đằng sau sản phẩm hạt macca sấy khô của Rio Macca Lâm Hà, Lâm Đồng.',
-    canonical: 'https://riofarm.vn/blog/cau-chuyen-san-pham',
+    canonical: 'https://riofarm.vn/blog/cau-chuyen-san-pham/',
     ogType: 'article',
   },
   blogTaiSao: {
     title: '3 lý do nên chọn hạt mắc ca của Rio Macca | Rio Farm Blog',
     description: '3 lý do hàng đầu vì sao bạn nên chọn hạt macadamia sấy của Rio Macca Lâm Hà.',
-    canonical: 'https://riofarm.vn/blog/tai-sao-chon-rio-macca',
+    canonical: 'https://riofarm.vn/blog/tai-sao-chon-rio-macca/',
     ogType: 'article',
   },
   blogCoSo: {
     title: 'Cơ sở sản xuất Rio Macca có đạt tiêu chuẩn? | Rio Farm Blog',
     description: 'Tìm hiểu về cơ sở sản xuất đạt chuẩn vệ sinh an toàn thực phẩm của Rio Macca Lâm Hà.',
-    canonical: 'https://riofarm.vn/blog/co-so-dat-chuan',
+    canonical: 'https://riofarm.vn/blog/co-so-dat-chuan/',
     ogType: 'article',
   },
   blogLoHang: {
     title: 'Lô hàng R20230701 vừa xuất xưởng | Rio Farm Blog',
     description: 'Thông báo lô hàng macca R20230701 của Rio Macca vừa xuất xưởng với hơn 300 sản phẩm chất lượng cao.',
-    canonical: 'https://riofarm.vn/blog/lo-hang-202307',
+    canonical: 'https://riofarm.vn/blog/lo-hang-202307/',
     ogType: 'article',
   },
 };
@@ -89,7 +89,7 @@ describe('SEO metadata per page', () => {
 
   it('contact-us page has correct title', () => {
     expect(pageSeoData.contactUs.title).toContain('Liên Hệ');
-    expect(pageSeoData.contactUs.canonical).toBe('https://riofarm.vn/contact-us');
+    expect(pageSeoData.contactUs.canonical).toBe('https://riofarm.vn/contact-us/');
   });
 
   it('support page has correct title', () => {
@@ -99,7 +99,7 @@ describe('SEO metadata per page', () => {
   it('product macca page has correct title', () => {
     expect(pageSeoData.productMacca.title).toContain('macadamia');
     expect(pageSeoData.productMacca.ogType).toBe('product');
-    expect(pageSeoData.productMacca.canonical).toBe('https://riofarm.vn/product/macca');
+    expect(pageSeoData.productMacca.canonical).toBe('https://riofarm.vn/product/macca/');
   });
 
   it('product macca-oil page has correct title', () => {
@@ -139,8 +139,8 @@ describe('SEO metadata per page', () => {
 describe('Navigation links', () => {
   const navLinks = [
     { label: 'Sản Phẩm', href: '/' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Liên Hệ', href: '/contact-us' },
+    { label: 'Blog', href: '/blog/' },
+    { label: 'Liên Hệ', href: '/contact-us/' },
   ];
 
   it('should have 3 navigation links', () => {
@@ -150,8 +150,8 @@ describe('Navigation links', () => {
   it('should have correct hrefs', () => {
     const hrefs = navLinks.map((l) => l.href);
     expect(hrefs).toContain('/');
-    expect(hrefs).toContain('/blog');
-    expect(hrefs).toContain('/contact-us');
+    expect(hrefs).toContain('/blog/');
+    expect(hrefs).toContain('/contact-us/');
   });
 
   it('navigation labels should be in Vietnamese', () => {
@@ -165,31 +165,31 @@ describe('Navigation links', () => {
 describe('Sitemap pages', () => {
   const requiredPages = [
     '/',
-    '/blog',
-    '/blog/cau-chuyen-san-pham',
-    '/blog/co-so-dat-chuan',
-    '/blog/lo-hang-202307',
-    '/blog/tai-sao-chon-rio-macca',
-    '/contact-us',
-    '/support',
-    '/product/macca',
-    '/product/macca-oil',
-    '/product/mix-nuts',
+    '/blog/',
+    '/blog/cau-chuyen-san-pham/',
+    '/blog/co-so-dat-chuan/',
+    '/blog/lo-hang-202307/',
+    '/blog/tai-sao-chon-rio-macca/',
+    '/contact-us/',
+    '/support/',
+    '/product/macca/',
+    '/product/macca-oil/',
+    '/product/mix-nuts/',
   ];
 
   it('should have all required pages in sitemap list', () => {
     expect(requiredPages).toHaveLength(11);
     expect(requiredPages).toContain('/');
-    expect(requiredPages).toContain('/blog');
-    expect(requiredPages).toContain('/contact-us');
-    expect(requiredPages).toContain('/support');
-    expect(requiredPages).toContain('/product/macca');
-    expect(requiredPages).toContain('/product/macca-oil');
-    expect(requiredPages).toContain('/product/mix-nuts');
-    expect(requiredPages).toContain('/blog/cau-chuyen-san-pham');
-    expect(requiredPages).toContain('/blog/co-so-dat-chuan');
-    expect(requiredPages).toContain('/blog/lo-hang-202307');
-    expect(requiredPages).toContain('/blog/tai-sao-chon-rio-macca');
+    expect(requiredPages).toContain('/blog/');
+    expect(requiredPages).toContain('/contact-us/');
+    expect(requiredPages).toContain('/support/');
+    expect(requiredPages).toContain('/product/macca/');
+    expect(requiredPages).toContain('/product/macca-oil/');
+    expect(requiredPages).toContain('/product/mix-nuts/');
+    expect(requiredPages).toContain('/blog/cau-chuyen-san-pham/');
+    expect(requiredPages).toContain('/blog/co-so-dat-chuan/');
+    expect(requiredPages).toContain('/blog/lo-hang-202307/');
+    expect(requiredPages).toContain('/blog/tai-sao-chon-rio-macca/');
   });
 });
 

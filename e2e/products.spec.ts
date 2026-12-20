@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Product: Macca', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/product/macca');
+    await page.goto('/product/macca/');
   });
 
   test('page title is correct', async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe('Product: Macca', () => {
 
 test.describe('Product: Macca Oil', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/product/macca-oil');
+    await page.goto('/product/macca-oil/');
   });
 
   test('page title is correct', async ({ page }) => {
@@ -53,7 +53,7 @@ test.describe('Product: Macca Oil', () => {
 
 test.describe('Product: Mix Nuts', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/product/mix-nuts');
+    await page.goto('/product/mix-nuts/');
   });
 
   test('page title is correct', async ({ page }) => {

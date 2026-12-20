@@ -6,7 +6,7 @@ export default defineConfig({
   site: 'https://riofarm.vn',
   output: 'static',
   integrations: [
-    sitemap(),
+    sitemap({ filter: (page) => !/^\/(?:cart|checkout)\/?$/.test(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],

@@ -29,7 +29,7 @@ const range = products.filter(({ productCode }) => !(productCode in detail));
       {flagship.map((p) => {
         const presentation = detail[p.productCode as keyof typeof detail];
         return (
-          <a class:list={["product-collection-item", "range-card", "range-feature", `range-${p.productCode}`]} href={`/product/${p.productCode}`}>
+          <a class:list={["product-collection-item", "range-card", "range-feature", `range-${p.productCode}`]} href={`/product/${p.productCode}/`}>
             <div class="range-photo">
               <img src={presentation.src} alt={presentation.alt} loading="lazy" decoding="async" />
               <span class="range-index" aria-hidden="true">{p.productCode === 'macca' ? '01' : '02'}</span>
@@ -43,7 +43,7 @@ const range = products.filter(({ productCode }) => !(productCode in detail));
         );
       })}
       {range.map((p) => (
-        <a class="product-collection-item range-card" data-product={p.productCode} href={`/product/${p.productCode}`}>
+        <a class="product-collection-item range-card" data-product={p.productCode} href={`/product/${p.productCode}/`}>
           <div class="range-photo"><img src={p.image} alt={p.alt} loading="lazy" decoding="async" /></div>
           <div class="range-caption">
             <h3>{p.name}</h3>
