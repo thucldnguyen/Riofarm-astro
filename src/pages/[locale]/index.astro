@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OrchardOpening from '../../components/OrchardOpening.astro';
+import OrchardChapters from '../../components/OrchardChapters.astro';
+import '../../styles/orchard.css';
+import { orchardLocale } from '../../lib/orchard-locale';
+
+export function getStaticPaths() {
+  return (['en', 'ko'] as const).map((locale) => ({ params: { locale }, props: { locale } }));
+}
+const { locale } = Astro.props;
+const copy = orchardLocale[locale];
+const featured = [
+  { title: copy.productA, href: '/product/macca/', src: '/blogs/macca-story04.jpg' },
+  { title: copy.productB, href: '/product/macca-oil/', src: '/products/dau-macca.jpg' },
+];
+---
+<BaseLayout title={copy.title} description={copy.description} {locale} homeTranslations={true}
+  canonical={`https://riofarm.vn/${locale}/`} ogImage="/macca_farm.jpg" mainClass="orchard-home" noPaddingBottom={true}>
+  <OrchardOpening {locale} />
+  <OrchardChapters {locale} />
+
+  <section class="locale-collection" id="san-pham" aria-labelledby="locale-collection">
+    <p class="orchard-kicker">{copy.collectionLabel}</p>
+    <h2 id="locale-collection">{copy.collectionTitle}</h2>
+    <p>{copy.languageNote}</p>
+    <div class="locale-features">
+      {featured.map(({ title, href, src }) => (
+        <a href={href} class="locale-feature">
+          <img src={src} alt="" width="560" height="350" loading="lazy" decoding="async" />
+          <h3>{title}</h3>
+          <span>{copy.details} <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+    <a href="/products/" class="btn-primary">{copy.collectionLink}</a>
+  </section>
+
+  <section class="locale-contact" aria-labelledby="locale-contact">
+    <div>
+      <h2>{copy.notes}</h2>
+      <a href="/blog/">{copy.notesLink} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h2 id="locale-contact">{copy.contactTitle}</h2>
+      <a href="https://zalo.me/0977742047" target="_blank" rel="noopener noreferrer">{copy.zalo}</a>
+      <a href="/contact-us/">{copy.contactLink} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .locale-collection,.locale-contact{padding:clamp(3rem,8vw,8rem) max(1.25rem,7vw);scroll-margin-top:5rem}
+  .locale-collection{background:#fffaf0;color:#302318}
+  h2{font:600 clamp(2rem,6vw,5rem)/1.2 var(--rio-serif,Georgia),serif;margin:.7rem 0 1rem}
+  .locale-collection > p:not(.orchard-kicker){max-width:55ch}
+  .locale-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);margin:2.5rem 0}
+  .locale-feature{display:block;color:inherit}
+  .locale-feature img{width:100%;aspect-ratio:8/5;object-fit:cover;height:auto}
+  .locale-feature h3{font-size:clamp(1.4rem,3vw,2rem);margin:.65rem 0 .25rem;line-height:1.25}
+  .locale-feature:hover span,.locale-feature:focus-visible span{text-decoration:underline}
+  .locale-contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem;background:#fff0b8;color:#302318}
+  .locale-contact h2{font-size:clamp(1.65rem,4vw,3rem)}
+  .locale-contact a{display:block;text-decoration:underline;text-underline-offset:3px;margin:.5rem 0}
+  :global(html[lang=ko] .orchard-home){word-break:keep-all;overflow-wrap:anywhere}
+  @media(max-width:620px){.locale-features,.locale-contact{grid-template-columns:1fr}}
+</style>

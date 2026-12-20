@@ -1,14 +1,20 @@
 ---
-const chapters = [
+import { orchardLocale } from '../lib/orchard-locale';
+import type { Locale } from '../lib/locale';
+interface Props { locale?: Locale }
+const { locale = 'vi' } = Astro.props;
+const journey = locale === 'vi' ? {label:'Hành trình hạt mắc ca',title1:'Từ vườn',title2:'đến bàn ăn.',cta:'Xem hạt macadamia'} : orchardLocale[locale].journey;
+const baseChapters = [
   { eyebrow: 'Vùng đất', headline: 'Bắt đầu từ Lâm Hà', copy: 'Thổ nhưỡng và khí hậu Lâm Hà, Lâm Đồng tạo điều kiện cho cây mắc ca phát triển, cho hạt có hương vị đặc trưng riêng.', photo: '/blogs/riomacca.jpeg', alt: 'Quả mắc ca còn trên cành', width: 720, height: 960, position: '50% 58%', caption: 'Lâm Hà, Lâm Đồng' },
   { eyebrow: 'Hạt mắc ca', headline: 'Thơm béo, vị bơ tự nhiên', copy: 'Bên trong lớp vỏ là phần nhân với hương vị bơ tự nhiên đặc trưng. Thơm ngon, dễ ăn, không cần chế biến.', photo: '/blogs/macadamia-nuts.jpeg', alt: 'Nhân mắc ca đã tách vỏ, bày cùng hạt nguyên vỏ', width: 1500, height: 996, position: '50% 47%', caption: 'Vỏ và nhân mắc ca' },
   { eyebrow: 'Thành phẩm', headline: 'Hạt macadamia sấy cao cấp', copy: 'Hạt mắc ca sấy nguyên vỏ của Rio Macca đạt chứng nhận OCOP 3 sao, đóng gói hút chân không hoặc lon PET.', photo: '/social/rio_banner.jpg', alt: 'Hộp vàng và các sản phẩm mắc ca Rio Macca', width: 2568, height: 1926, position: '54% 54%', caption: 'Rio Macca · OCOP 3 sao' },
 ];
+const chapters = locale === "vi" ? baseChapters : baseChapters.map((chapter, index) => ({...chapter, ...orchardLocale[locale].chapters[index]}));
 ---
 <section id="hanh-trinh-macca" class="orchard-chapters" aria-labelledby="orchard-heading">
   <header class="orchard-intro">
-    <p class="orchard-kicker">Hành trình hạt mắc ca</p>
-    <h2 id="orchard-heading">Từ vườn <em>đến bàn ăn.</em></h2>
+    <p class="orchard-kicker">{journey.label}</p>
+    <h2 id="orchard-heading">{journey.title1} <em>{journey.title2}</em></h2>
   </header>
   <div class="orchard-timeline">
     <div class="orchard-stage" aria-hidden="true">
@@ -37,7 +43,7 @@ const chapters = [
             <p class="orchard-kicker"><span class="orchard-number">0{i + 1}</span>{chapter.eyebrow}</p>
             <h3 id={`orchard-chapter-${i}`}>{chapter.headline}</h3>
             <p class="orchard-copy">{chapter.copy}</p>
-            {i === 2 && <a class="orchard-link" href="/product/macca">Xem hạt macadamia <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>}
+            {i === 2 && <a class="orchard-link" href="/product/macca">{journey.cta} <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>}
           </div>
         </article>
       ))}
