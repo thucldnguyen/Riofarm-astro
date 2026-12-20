@@ -17,16 +17,16 @@ test.describe('Cart & Checkout flow', () => {
     await expect(page).toHaveURL(/\/checkout/);
     await expect(page.locator('#checkout-items')).toContainText('Hạt macadamia sấy cao cấp × 2');
 
-    await page.locator('#checkout-form input').first().fill('Nguyen Van A');
-    await page.locator('#checkout-form input').nth(1).fill('0900000000');
-    await page.locator('#checkout-form textarea').first().fill('Lâm Hà, Lâm Đồng');
-
-    page.on('dialog', (dialog) => dialog.accept());
-    await page.locator('#checkout-form button').click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByLabel('Tin nhắn để gửi qua Zalo')).toHaveValue(/Hạt macadamia sấy cao cấp × 2/);
+    await expect(page.getByRole('link', { name: 'Mở Zalo', exact: true })).toHaveAttribute('href', 'https://zalo.me/0977742047');
+    await expect(page.locator('main form')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Sao chép tin nhắn' }).click();
+    await expect(page.getByRole('status')).toContainText(/Đã sao chép|Hãy sao chép/);
+    await page.getByRole('link', { name: 'Về giỏ hàng' }).click();
+    await expect(page.getByRole('spinbutton', { name: 'Số lượng Hạt macadamia sấy cao cấp' })).toHaveValue('2');
   });
 
-  test('mua ngay redirects to checkout with item in cart', async ({ page }) => {
+  test('inquire button opens Zalo handoff with item in cart', async ({ page }) => {
     await page.goto('/product/mix-nuts');
     await page.locator('#buy-now').click();
     await expect(page).toHaveURL(/\/checkout/);
