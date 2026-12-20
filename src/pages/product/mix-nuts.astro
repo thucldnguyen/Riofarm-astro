@@ -11,20 +11,13 @@ const jsonLd = {
   image: `https://riofarm.vn${product.image}`,
   description: product.description,
   brand: { '@type': 'Brand', name: 'Rio Farm' },
-  offers: {
-    '@type': 'Offer',
-    price: product.price,
-    priceCurrency: 'VND',
-    availability: 'https://schema.org/InStock',
-    seller: { '@type': 'Organization', name: 'Rio Farm' },
-  },
 };
 ---
 
 <BaseLayout
   title="Hạt Mix | Rio Farm"
   description="Hỗn hợp hạt dinh dưỡng Rio Farm - Kết hợp macadamia và các loại hạt khác, giàu dinh dưỡng và thơm ngon."
-  canonical="https://riofarm.vn/product/mix-nuts"
+  canonical="https://riofarm.vn/product/mix-nuts/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -147,7 +140,7 @@ const jsonLd = {
         const qty = Math.max(1, Number(qtyEl?.value || 1));
         window.RioCart.addToCart(productData, qty);
         if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-        if (redirectToCheckout) window.location.href = '/checkout';
+        if (redirectToCheckout) window.location.href = '/checkout/';
       }
 
       addBtn?.addEventListener('click', () => addToCart(false));

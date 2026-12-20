@@ -25,7 +25,13 @@ const {
 } = Astro.props;
 
 const siteUrl = 'https://riofarm.vn';
-const canonicalUrl = canonical ? canonical : `${siteUrl}${Astro.url.pathname}`;
+const pagePath = Astro.url.pathname.replace(/\/+$/, '') + '/';
+const canonicalTarget = new URL(canonical ?? Astro.url.pathname, siteUrl);
+if (canonicalTarget.origin === siteUrl && !/\.[a-z0-9]+$/i.test(canonicalTarget.pathname)) {
+  canonicalTarget.pathname = canonicalTarget.pathname.replace(/\/+$/, '') + '/';
+}
+const canonicalUrl = canonicalTarget.href;
+const transactionPage = pagePath === '/cart/' || pagePath === '/checkout/';
 const ogImageFull = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 ---
 
@@ -35,7 +41,7 @@ const ogImageFull = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}
 <link rel="canonical" href={canonicalUrl} />
 {homeTranslations && locales.map((option) => <link rel="alternate" hreflang={option} href={siteUrl + localeHome[option]} />)}
 {homeTranslations && <link rel="alternate" hreflang="x-default" href={siteUrl + "/"} />}
-{noindex && <meta name="robots" content="noindex" />}
+{(noindex || transactionPage) && <meta name="robots" content="noindex,follow" />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
