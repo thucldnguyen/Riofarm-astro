@@ -1,0 +1,26 @@
+---
+import NewsStory from '../../components/NewsStory.astro';
+import { blogPosts } from '../../data/blog';
+const post = blogPosts.find(({ slug }) => slug === 'rio-macca-hoi-nghi-du-lich-lam-dong-bangkok')!;
+---
+<NewsStory {post} width={1450} height={967}>
+  <p>
+    Chiều 24/11/2026, tại phường Xuân Hương – Đà Lạt, Rio Macca tham gia hội nghị quảng bá du lịch Lâm Đồng và kết nối phát triển đường bay Lâm Đồng – Bangkok. Hội nghị là dịp để Lâm Đồng giới thiệu các điểm đến của tỉnh và trao đổi với đối tác Thái Lan về kết nối du lịch qua đường bay Liên Khương – Bangkok.
+  </p>
+  <figure>
+    <img src="/blogs/rio-news-dec-2026/hoi-nghi.jpg" width="1450" height="919" loading="lazy" decoding="async" alt="Sân khấu hội nghị quảng bá du lịch Lâm Đồng và kết nối phát triển đường bay Lâm Đồng – Bangkok" />
+    <figcaption>Sân khấu hội nghị ngày 24/11/2026 tại Đà Lạt.</figcaption>
+  </figure>
+  <h2>Mang hương vị Lâm Hà đến hội nghị</h2>
+  <p>
+    Tại bàn trưng bày của Rio Macca có những túi mắc ca vàng, hạt rang và trái cây sấy. Với chúng tôi, một món quà từ Lâm Hà cũng là cách để bạn bè gần xa nhớ về chuyến đi và vùng đất đã làm ra món quà ấy.
+  </p>
+  <figure>
+    <img src="/blogs/rio-news-dec-2026/gian-hang.jpg" width="1250" height="820" loading="lazy" decoding="async" alt="Bàn trưng bày Rio Macca với túi mắc ca màu vàng, túi quà đỏ và các hũ hạt rang" />
+    <figcaption>Mắc ca và các sản phẩm Rio Macca tại bàn trưng bày.</figcaption>
+  </figure>
+  <p>
+    Rio Macca mong Lâm Đồng sẽ đón thêm nhiều bạn bè trong nước và quốc tế, để mỗi chuyến ghé thăm đều có những trải nghiệm đáng nhớ.
+  </p>
+  <p><a href="https://dalat-info.gov.vn/bai-viet/lam-dong-xuc-tien-du-lich-thuc-day-mo-lai-duong-bay-thang-toi-bangkok">Đọc thêm về hội nghị từ Trung tâm Xúc tiến Đầu tư, Thương mại và Du lịch tỉnh Lâm Đồng</a>.</p>
+</NewsStory>

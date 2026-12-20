@@ -12,6 +12,29 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'rio-macca-hoi-nghi-du-lich-lam-dong-bangkok',
+    title: 'Rio Macca tại hội nghị kết nối du lịch Lâm Đồng – Bangkok',
+    category: 'Tin tức',
+    excerpt: 'Rio Macca mang mắc ca Lâm Hà đến hội nghị quảng bá du lịch và kết nối phát triển đường bay Lâm Đồng – Bangkok ngày 24/11/2026.',
+    image: '/blogs/rio-news-dec-2026/rio-macca.jpg',
+    alt: 'Đại diện Rio Macca mặc áo dài, cầm túi quà tại sự kiện Kết nối Du lịch Lâm Đồng 2026',
+    link: '/blog/rio-macca-hoi-nghi-du-lich-lam-dong-bangkok/',
+    publishDate: '2026-12-20',
+    description: 'Hình ảnh Rio Macca tại hội nghị ngày 24/11/2026 ở Đà Lạt, nơi Lâm Đồng quảng bá du lịch và xúc tiến kết nối đường bay với Bangkok.',
+  },
+  {
+    slug: 'nho-kho-chile-ba-mau',
+    title: 'Nho khô Chile ba màu, hũ 500 g',
+    category: 'Tin sản phẩm',
+    excerpt: 'Nho khô ba màu từ Chile, quả to đều, dẻo ngọt. Giá lẻ niêm yết trong thông báo: 85.000 đ/hũ 500 g.',
+    image: '/blogs/rio-news-dec-2026/nho-kho-chile.jpg',
+    alt: 'Hũ nho khô Chile ba màu của Rio Macca trên kệ',
+    link: '/blog/nho-kho-chile-ba-mau/',
+    publishDate: '2026-12-20',
+    description: 'Nho khô Chile ba màu, hũ 500 g của Rio Macca. Xem giá lẻ theo thông báo và liên hệ Zalo để hỏi giá sỉ, hóa đơn và tình trạng hàng.',
+  },
+
+  {
     slug: 'gian-hang-tet',
     title: 'Ghé Thăm Gian Hàng Tết Rio Macca — Mua Trực Tiếp Tại Cơ Sở',
     category: 'Tin tức',

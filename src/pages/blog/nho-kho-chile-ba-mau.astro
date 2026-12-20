@@ -1,0 +1,18 @@
+---
+import NewsStory from '../../components/NewsStory.astro';
+import { blogPosts } from '../../data/blog';
+const post = blogPosts.find(({ slug }) => slug === 'nho-kho-chile-ba-mau')!;
+---
+<NewsStory {post} width={900} height={1200} portrait>
+  <p>
+    Rio Macca giới thiệu nho khô ba màu phối trộn tại Chile. Quả to đều, dày thịt, ăn dẻo và ngọt, không khô cứng.
+  </p>
+  <h2>Giá và cách hỏi mua</h2>
+  <ul>
+    <li><strong>Giá lẻ theo thông báo:</strong> 85.000 đ/hũ 500 g.</li>
+    <li><strong>Giá sỉ:</strong> báo theo số lượng.</li>
+    <li><strong>Hóa đơn:</strong> Rio Macca có xuất hóa đơn.</li>
+  </ul>
+  <p>Nhắn Rio Macca để xác nhận giá và tình trạng hàng trước khi đặt.</p>
+  <p><a class="btn-primary" href="https://zalo.me/0977742047">Nhắn Rio Macca trên Zalo</a></p>
+</NewsStory>
