@@ -34,12 +34,15 @@ const { posts, showExcerpt = false } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: .75rem;
-    border-radius: 10px;
-    transition: box-shadow .25s;
+    padding: clamp(.8rem,2vw,1.2rem);
+    background: #fffdf8;
+    border: 1px solid var(--rio-line);
+    border-radius: 20px;
+    transition: box-shadow .35s var(--rio-ease), transform .35s var(--rio-ease);
   }
 
-  .blog-preview-card:hover {
+  .blog-preview-card:is(:hover,:focus-within) {
+    transform: translateY(-3px);
     box-shadow: 0 10px 26px rgba(0,0,0,.08);
   }
 
@@ -57,7 +60,7 @@ const { posts, showExcerpt = false } = Astro.props;
     transition: transform 0.3s;
   }
 
-  .blog-preview-image:hover {
+  .blog-preview-card:is(:hover,:focus-within) .blog-preview-image {
     transform: scale(1.04);
   }
 
@@ -66,17 +69,17 @@ const { posts, showExcerpt = false } = Astro.props;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--gold);
+    color: var(--rio-ochre);
   }
 
   .blog-preview-title {
-    font-size: 1.1rem;
+    font: 700 clamp(1.15rem,2.2vw,1.45rem)/1.22 var(--rio-serif);
     font-weight: 700;
     line-height: 1.4;
   }
 
   .blog-preview-title a:hover {
-    color: var(--gold);
+    color: var(--rio-ochre);
   }
 
   .blog-preview-excerpt {

@@ -19,91 +19,31 @@ const collections = products.map((p) => ({
           class="product-collection-image"
           loading="lazy"
         />
-        <div class="product-collection-overlay">
-          <span class="product-collection-btn">{col.text}</span>
-        </div>
       </div>
-      <h3 class="product-collection-title">{col.title}</h3>
+      <div class="product-collection-caption">
+        <h3 class="product-collection-title">{col.title}</h3>
+        <span class="product-collection-btn">{col.text}<span aria-hidden="true">↗</span></span>
+      </div>
     </a>
   ))}
 </div>
 
 <style>
-  .product-collection-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 900px) {
-    .product-collection-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 560px) {
-    .product-collection-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
+  .product-collection-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.75rem,2vw,1.5rem); }
   .product-collection-item {
-    display: block;
-    text-decoration: none;
-    color: inherit;
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    overflow: hidden; background: #fffdf8; border: 1px solid var(--rio-line);
+    border-radius: clamp(14px,2vw,24px); transition: box-shadow .35s var(--rio-ease), transform .35s var(--rio-ease);
   }
-
-  .product-collection-image-wrapper {
-    position: relative;
-    overflow: hidden;
-    border-radius: 12px;
-    aspect-ratio: 4/5;
-    box-shadow: 0 14px 32px rgba(0,0,0,.12);
-  }
-
-  .product-collection-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-
-  .product-collection-item:hover .product-collection-image {
-    transform: scale(1.05);
-  }
-
-  .product-collection-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0,0,0,0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-
-  .product-collection-item:hover .product-collection-overlay {
-    opacity: 1;
-  }
-
-  .product-collection-btn {
-    background: var(--gold);
-    color: #1a1a1a;
-    padding: 0.6rem 1.4rem;
-    border-radius: 4px;
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-
-  .product-collection-title {
-    margin-top: 0.85rem;
-    font-size: 1rem;
-    font-weight: 700;
-    text-align: center;
-    font-family: 'Montserrat', sans-serif;
-  }
+  .product-collection-image-wrapper { overflow: hidden; aspect-ratio: 1.12; background: var(--rio-cream); }
+  .product-collection-image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--rio-ease); }
+  .product-collection-item:is(:hover,:focus-visible) { box-shadow: 0 10px 26px #2c221717; transform: translateY(-3px); }
+  .product-collection-item:is(:hover,:focus-visible) .product-collection-image { transform: scale(1.055); }
+  .product-collection-caption { display: grid; gap: .45rem; padding: clamp(.7rem,2.3vw,1.35rem); }
+  .product-collection-title { font: 700 clamp(.98rem,2.25vw,1.5rem)/1.23 var(--rio-serif); }
+  .product-collection-btn { display: inline-flex; gap: .3rem; align-items: center; color: var(--rio-ochre); font-size: .78rem; font-weight: 700; }
+  .product-collection-btn span { transition: transform .35s var(--rio-ease); }
+  .product-collection-item:is(:hover,:focus-visible) .product-collection-btn span { transform: translate(.13rem,-.13rem); }
+  @media (max-width: 800px) { .product-collection-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media (max-width: 340px) { .product-collection-grid { grid-template-columns: minmax(0,1fr); } }
 </style>

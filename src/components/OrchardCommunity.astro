@@ -1,0 +1,124 @@
+---
+import FarmGallery from './FarmGallery.astro';
+const reviews = [
+  { quote: 'Mít ngon lắm em. Bọn nhà chị ăn hết 2 cân rồi kk 😂', name: 'Chị Lan', city: 'TP.HCM' },
+  { quote: 'Mang về cho mẹ ăn ké mà mẹ với các mợ ăn hết sạch của e 😅', name: 'Bạn Ngọc', city: 'Hà Nội' },
+  { quote: 'Ghiền mít nhà em rồi. Đà Lạt có ai bán không?', name: 'Chị Thu', city: 'Đà Lạt' },
+  { quote: 'Mít này ăn ngon lắm á, nhận hàng nhanh nữa!', name: 'Bạn Hương', city: 'Cần Thơ' },
+  { quote: 'Hạt macca thơm bùi, đóng gói sạch sẽ. Mua lần 2 rồi vẫn thấy ok!', name: 'Anh Minh', city: 'Đà Nẵng' },
+  { quote: 'Shop giao hàng siêu nhanh, hạt còn mới lắm. Sẽ ủng hộ dài dài 🙏', name: 'Chị Mai', city: 'Hải Phòng' },
+];
+---
+<section class="orchard-safety" aria-labelledby="orchard-safety-title">
+  <img src="/antoanthucpham.webp" alt="An toàn thực phẩm Rio Macca Lâm Hà" width="2000" height="1333" loading="lazy" decoding="async"/>
+  <div>
+    <h2 id="orchard-safety-title">Nói không với hàng kém vệ sinh</h2>
+    <p>Vệ sinh an toàn thực phẩm là ưu tiên hàng đầu của Rio Macca Lâm Hà.</p>
+    <a class="btn-primary" href="/product/macca">Mua Ngay <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+  </div>
+</section>
+<section class="orchard-community" id="thu-vien" aria-labelledby="gallery-title">
+  <div class="orchard-community-head">
+    <p class="orchard-section-mark">06 / 07</p>
+    <h2 id="gallery-title">Rio Macca</h2>
+    <p>Hãy tag chúng tôi trên social media: @riofarm</p>
+  </div>
+  <FarmGallery />
+</section>
+<section class="orchard-voices" aria-labelledby="voices-title">
+  <div class="orchard-voices-head">
+      <h2 id="voices-title">Khách Hàng Nói Gì?</h2>
+      <p>Những chia sẻ thật từ khách hàng đã mua và thưởng thức sản phẩm Rio Farm</p>
+  </div>
+  <div class="orchard-reviews" data-reviews>
+    <div class="orchard-review-track" id="rio-voices" role="region" aria-label="Nhận xét của khách hàng" tabindex="0">
+      {reviews.map((item) => (
+        <figure class="orchard-review">
+          <span class="review-stars" aria-label="5 sao">★★★★★</span>
+          <blockquote>“{item.quote}”</blockquote>
+          <figcaption>— <strong>{item.name}</strong>, {item.city}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="review-controls" data-review-controls hidden>
+      <button type="button" data-review-prev aria-controls="rio-voices" aria-label="Nhận xét trước">←</button>
+      <span data-review-status aria-live="polite">01 / 06</span>
+      <button type="button" data-review-next aria-controls="rio-voices" aria-label="Nhận xét tiếp theo">→</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-reviews]');
+  const track = root?.querySelector<HTMLElement>('.orchard-review-track');
+  const controls = root?.querySelector<HTMLElement>('[data-review-controls]');
+  const previous = root?.querySelector<HTMLButtonElement>('[data-review-prev]');
+  const next = root?.querySelector<HTMLButtonElement>('[data-review-next]');
+  const status = root?.querySelector<HTMLElement>('[data-review-status]');
+  const reviews = track ? [...track.querySelectorAll<HTMLElement>('.orchard-review')] : [];
+  if (track && controls && previous && next && status && reviews.length > 1) {
+    controls.hidden = false;
+    let active = 0;
+    let timer = 0;
+    function sync() {
+      if (!track || !previous || !next || !status) return;
+      const first = reviews[0].offsetLeft;
+      active = reviews.reduce((best, item, i) =>
+        Math.abs(item.offsetLeft - first - track.scrollLeft) < Math.abs(reviews[best].offsetLeft - first - track.scrollLeft) ? i : best, 0);
+      status.textContent = `0${active + 1} / 0${reviews.length}`;
+      previous.setAttribute('aria-disabled', String(active === 0));
+      next.setAttribute('aria-disabled', String(active === reviews.length - 1));
+    }
+    function go(index: number) {
+      if (!track || index < 0 || index >= reviews.length) return;
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      track.scrollTo({ left: reviews[index].offsetLeft - reviews[0].offsetLeft, behavior });
+    }
+    previous.addEventListener('click', () => go(active - 1));
+    next.addEventListener('click', () => go(active + 1));
+    track.addEventListener('scroll', () => { clearTimeout(timer); timer = window.setTimeout(sync,100); }, {passive:true});
+    sync();
+  }
+</script>
+
+<style>
+  .orchard-safety { display:grid; grid-template-columns:1.25fr 1fr; background:#342519; color:#fff6e4; }
+  .orchard-safety img { width:100%; height:100%; min-height:27rem; object-fit:cover; object-position:40% 48%; }
+  .orchard-safety > div { display:grid; align-content:center; justify-items:start; gap:1rem; padding:clamp(2rem,7vw,7rem); }
+  .orchard-safety h2,.orchard-community h2,.orchard-voices h2 { font:600 clamp(2.6rem,6.45vw,6rem)/1.02 var(--rio-serif); letter-spacing:-.047em; text-wrap:balance; }
+  .orchard-safety p { max-width:40ch; color:#f0dfca; }
+  .orchard-safety .btn-primary span { margin-inline-start:.55rem; }
+  .orchard-community { max-width:104rem; margin:auto; padding:clamp(3.5rem,8vw,8rem) clamp(1.25rem,7vw,7rem); }
+  .orchard-community-head { margin-bottom:2.2rem; }
+  .orchard-section-mark { color:#58613a; font-size:.73rem; font-weight:650; letter-spacing:.12em; }
+  .orchard-community-head > p:last-child { margin-top:.75rem; color:#605040; }
+  .orchard-community :global(#social-grid) { grid-template-columns:1.15fr .85fr .85fr 1fr; gap:clamp(.65rem,1.5vw,1.35rem); align-items:center; }
+  .orchard-community :global(#social-grid .rio-film-image) { border-radius:0; aspect-ratio:.8; }
+  .orchard-community :global(#social-grid .rio-film-image:nth-child(2n)) { aspect-ratio:1.2; }
+  .orchard-community :global(#social-grid .rio-film-image:nth-child(3)) { transform:translateY(10%); }
+  .orchard-community :global(#social-grid .rio-film-image::after) { background:#ffe384; }
+  :global(.rio-gallery-dialog[open]) { animation: gallery-open .32s var(--rio-ease); }
+  @keyframes gallery-open { from { opacity:.4; transform:scale(.975); } }
+  .orchard-voices { background:#fff0b8; padding:clamp(3rem,8vw,8rem) clamp(1.25rem,7vw,8rem); display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,7rem); }
+  .orchard-voices h2 { font-size:clamp(2.35rem,5.5vw,5rem); margin-bottom:1rem; }
+  .orchard-voices-head p { max-width:32ch; color:#594932; }
+  .orchard-reviews { min-width:0; }
+  .orchard-review-track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#936707 #f7e6a8; min-width:0; }
+  .orchard-review { flex:0 0 100%; min-width:0; scroll-snap-align:start; display:grid; grid-template-rows:auto 1fr auto; gap:1rem; padding:clamp(1.1rem,3vw,2rem) clamp(.9rem,2.3vw,2rem) 1.2rem; border-top:1px solid #9d813d; }
+  .orchard-review blockquote { font:italic 600 clamp(1.75rem,3.4vw,3.4rem)/1.2 var(--rio-serif); letter-spacing:-.025em; text-wrap:pretty; min-height:3.5em; }
+  .review-stars { color:#765304; letter-spacing:.16em; }
+  .orchard-review figcaption { color:#594932; font-size:.9rem; }
+  .review-controls:not([hidden]) { display:flex; margin-top:.8rem; justify-content:flex-end; align-items:center; gap:.75rem; }
+  .review-controls button { width:44px; height:44px; border-radius:50%; border:1px solid #9d813d; font-size:1.34rem; cursor:pointer; }
+  .review-controls button:hover { background:#f5c518; }
+  .review-controls button[aria-disabled="true"] { opacity:.5; cursor:default; }
+  .review-controls span { font-size:.75rem; letter-spacing:.09em; color:#594932; }
+  @media(max-width:760px) {
+    .orchard-safety,.orchard-voices { grid-template-columns:1fr; }
+    .orchard-safety img { aspect-ratio:1.45; height:auto; min-height:0; }
+    .orchard-safety > div { padding:2rem 1.25rem 2.8rem; }
+    .orchard-community :global(#social-grid) { grid-template-columns:1.12fr .88fr; }
+    .orchard-community :global(#social-grid .rio-film-image:nth-child(3)) { transform:none; }
+    .orchard-voices { gap:1.5rem; }
+  }
+</style>

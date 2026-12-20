@@ -1,0 +1,137 @@
+---
+import { products } from '../data/products';
+
+const detail = {
+  macca: {
+    src: '/products/macca3.jpg',
+    alt: 'Hộp vàng hạt macadamia Rio Macca',
+    line: 'Hạt macadamia sấy nguyên vỏ từ vườn Lâm Hà, Lâm Đồng',
+  },
+  'macca-oil': {
+    src: '/products/dau-macca.jpg',
+    alt: 'Chai dầu macadamia Rio Macca',
+    line: 'Dầu macadamia ép từ hạt mắc ca nguyên chất tại cơ sở Rio Macca, Lâm Hà.',
+  },
+} as const;
+const flagship = products.filter(({ productCode }) => productCode in detail);
+const range = products.filter(({ productCode }) => !(productCode in detail));
+---
+<section class="orchard-collection" id="san-pham" aria-labelledby="orchard-collection-heading">
+  <div class="orchard-shell">
+    <header class="range-header">
+      <div>
+        <p class="eyebrow"><span aria-hidden="true"></span> Rio Macca · Lâm Hà</p>
+        <h2 id="orchard-collection-heading">Sản Phẩm</h2>
+      </div>
+      <p>Khám phá các sản phẩm nông sản sạch từ Rio Farm</p>
+    </header>
+    <div class="product-collection-grid orchard-range">
+      {flagship.map((p) => {
+        const presentation = detail[p.productCode as keyof typeof detail];
+        return (
+          <a class:list={["product-collection-item", "range-card", "range-feature", `range-${p.productCode}`]} href={`/product/${p.productCode}`}>
+            <div class="range-photo">
+              <img src={presentation.src} alt={presentation.alt} loading="lazy" decoding="async" />
+              <span class="range-index" aria-hidden="true">{p.productCode === 'macca' ? '01' : '02'}</span>
+            </div>
+            <div class="range-caption">
+              <h3>{p.name}</h3>
+              <p>{presentation.line}</p>
+              <span class="range-action">Xem Chi Tiết <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
+            </div>
+          </a>
+        );
+      })}
+      {range.map((p) => (
+        <a class="product-collection-item range-card" href={`/product/${p.productCode}`}>
+          <div class="range-photo"><img src={p.image} alt={p.alt} loading="lazy" decoding="async" /></div>
+          <div class="range-caption">
+            <h3>{p.name}</h3>
+            <span class="range-action">Xem Chi Tiết <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .orchard-collection {
+    background: #fffaef;
+    color: #302318;
+    padding: clamp(3.75rem, 9vw, 8.5rem) 0 clamp(4.5rem, 9vw, 9rem);
+    scroll-margin-top: 5rem;
+  }
+  .orchard-shell { width: min(90%, 86rem); margin: auto; }
+  .range-header {
+    display: grid;
+    grid-template-columns: 2.2fr 1fr;
+    align-items: end;
+    gap: .75rem 3rem;
+    margin-bottom: clamp(1.6rem, 4vw, 3rem);
+  }
+  .eyebrow {
+    display: flex; align-items: center; gap: .6em;
+    text-transform: uppercase; letter-spacing: .16em; font-weight: 700;
+    font-size: .73rem; color: #58613a; padding-bottom: .9rem;
+  }
+  .eyebrow span { inline-size: 1.5rem; block-size: 2px; background: #f5c518; }
+  .range-header h2 {
+    font: 600 clamp(3rem, 9.2vw, 8.5rem)/1.02 var(--rio-serif, Georgia, serif);
+    letter-spacing: -.045em;
+  }
+  .range-header > p { color: #625448; max-width: 23rem; padding-bottom: .4rem; }
+  #san-pham .orchard-range {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0,1fr));
+    gap: clamp(1.55rem, 4vw, 4.2rem) clamp(1rem, 2.6vw, 2.4rem);
+  }
+  .range-card { grid-column: span 3; min-width: 0; text-decoration: none; color: inherit; }
+  .range-macca { grid-column: span 7; }
+  .range-macca-oil { grid-column: span 5; margin-top: clamp(1.25rem, 3vw, 3.4rem); }
+  .range-photo {
+    overflow: hidden;
+    position: relative;
+    display: block;
+    aspect-ratio: 1.12;
+    background: #e8dfcf;
+  }
+  .range-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .38s var(--rio-ease, ease-out); }
+  .range-feature .range-photo { aspect-ratio: 1.33; }
+  .range-macca .range-photo { background: #ffe899; }
+  .range-macca .range-photo img {
+    object-fit: contain; padding: clamp(.65rem, 2.7vw, 2.25rem);
+    mix-blend-mode: multiply;
+  }
+  .range-macca-oil .range-photo { aspect-ratio: 1.1; }
+  .range-macca-oil .range-photo img { object-position: center 47%; }
+  .range-index {
+    position: absolute; top: .9rem; left: .9rem; display: grid; place-items: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: #fffaef; color: #302318;
+    font-size: .7rem; font-weight: 700; letter-spacing: .09em;
+  }
+  .range-caption { padding: .95rem 0; border-bottom: 1px solid #3023182b; }
+  .range-caption h3 { font: 600 clamp(1.25rem,2vw,1.85rem)/1.16 var(--rio-serif, Georgia, serif); letter-spacing: -.022em; }
+  .range-feature h3 { font-size: clamp(1.8rem,4vw,3.5rem); }
+  .range-caption p { max-width: 38ch; margin-top: .6rem; color: #625448; }
+  .range-action {
+    display: inline-flex; align-items: center; gap: .45rem; margin-top: .65rem;
+    color: #624812; font-size: .79rem; font-weight: 750;
+  }
+  .range-action span { display: inline-block; transition: transform .3s var(--rio-ease, ease-out); }
+  .range-card:is(:hover,:focus-visible) .range-photo img { transform: scale(1.04); }
+  .range-card:is(:hover,:focus-visible) .range-action span { transform: translate(.15rem,-.15rem); }
+  @media (max-width: 800px) {
+    #san-pham .orchard-range { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .range-card { grid-column: auto; }
+    .range-feature { grid-column: 1 / -1; margin: 0; }
+    .range-feature .range-photo { aspect-ratio: 1.37; }
+    .range-header { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .range-photo img, .range-action span { transition: none; }
+    .range-card:is(:hover,:focus-visible) .range-photo img,
+    .range-card:is(:hover,:focus-visible) .range-action span { transform: none; }
+  }
+</style>

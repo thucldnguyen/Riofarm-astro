@@ -17,6 +17,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <script>
+  import { escapeCartText, cartImagePath } from "../lib/cart-display";
   const listEl = document.getElementById('cart-list');
   const totalEl = document.getElementById('cart-total');
   const checkoutBtn = document.getElementById('checkout-btn');
@@ -36,31 +37,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     listEl.innerHTML = items.map((item) => `
       <div class="cart-row">
-        <img src="${item.image}" alt="${item.name}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;"/>
+        <img src="${cartImagePath(item.image)}" alt="${escapeCartText(item.name)}" style="width:90px;height:90px;object-fit:cover;border-radius:8px;"/>
         <div>
-          <h3 style="font-size:1rem;font-weight:700;">${item.name}</h3>
+          <h3 style="font-size:1rem;font-weight:700;">${escapeCartText(item.name)}</h3>
           <p style="color:var(--text-secondary);margin:.25rem 0 .5rem;">${window.RioCart.formatPrice(item.price)}</p>
           <div style="display:flex;align-items:center;gap:.5rem;">
             <label>SL</label>
-            <input data-qty="${item.productCode}" type="number" min="1" value="${item.quantity}" style="width:75px;padding:.35rem;border:1px solid #ddd;border-radius:6px;" />
-            <button data-remove="${item.productCode}" class="btn-secondary" style="padding:.35rem .7rem;">Xóa</button>
+            <input data-qty="${escapeCartText(item.productCode)}" type="number" min="1" value="${escapeCartText(item.quantity)}" style="width:75px;padding:.35rem;border:1px solid #ddd;border-radius:6px;" />
+            <button data-remove="${escapeCartText(item.productCode)}" class="btn-secondary" style="padding:.35rem .7rem;">Xóa</button>
           </div>
         </div>
         <strong>${window.RioCart.formatPrice(Number(item.price) * item.quantity)}</strong>
       </div>
     `).join('');
 
-    listEl.querySelectorAll('[data-qty]').forEach((input) => {
-      input.addEventListener('change', (e) => {
-        const code = e.target.getAttribute('data-qty');
-        window.RioCart.updateQuantity(code, e.target.value);
+    listEl.querySelectorAll<HTMLInputElement>('[data-qty]').forEach((input) => {
+      input.addEventListener('change', () => {
+        const code = input.dataset.qty;
+        if (code) window.RioCart.updateQuantity(code, input.value);
       });
     });
 
-    listEl.querySelectorAll('[data-remove]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        const code = e.target.getAttribute('data-remove');
-        window.RioCart.removeFromCart(code);
+    listEl.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.dataset.remove;
+        if (code) window.RioCart.removeFromCart(code);
       });
     });
   }

@@ -11,7 +11,6 @@ const { videoId, title = 'Video Rio Macca' } = Astro.props;
   <iframe
     src={`https://www.youtube.com/embed/${videoId}`}
     title={title}
-    frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
     allowfullscreen={true}
     loading="lazy"
@@ -30,6 +29,7 @@ const { videoId, title = 'Video Rio Macca' } = Astro.props;
 
   .video-container iframe {
     position: absolute;
+    border: 0;
     top: 0;
     left: 0;
     width: 100%;

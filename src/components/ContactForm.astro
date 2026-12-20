@@ -14,9 +14,11 @@ const { formName = 'contact' } = Astro.props;
         name={formName}
         method="POST"
         data-netlify="true"
+        netlify-honeypot="bot-field"
         id="contact-form"
       >
         <input type="hidden" name="form-name" value={formName} />
+        <div hidden><input type="text" name="bot-field" autocomplete="off" tabindex="-1" /></div>
 
         <div class="form-group">
           <label class="form-label" for="name">Họ và Tên *</label>
@@ -101,13 +103,15 @@ const { formName = 'contact' } = Astro.props;
       return;
     }
 
+    if (successMsg) successMsg.style.display = 'none';
     const formData = new FormData(form);
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(formData as any).toString(),
     })
-      .then(() => {
+      .then((response) => {
+        if (!response.ok) throw new Error('Gửi thông tin không thành công. Vui lòng thử lại.');
         form.reset();
         if (successMsg) successMsg.style.display = 'block';
         // Regenerate captcha
@@ -115,6 +119,6 @@ const { formName = 'contact' } = Astro.props;
         b = Math.floor(Math.random() * 10);
         if (question) question.textContent = `${a} + ${b} = ?`;
       })
-      .catch((err) => alert(err));
+      .catch(() => alert('Gửi thông tin không thành công. Vui lòng thử lại.'));
   });
 </script>

@@ -26,7 +26,7 @@ const currentPath = Astro.url.pathname;
     </nav>
 
     <div class="header-actions">
-      <button class="cart-btn" id="cart-toggle" aria-label="Mở giỏ hàng">
+      <button class="cart-btn" id="cart-toggle" aria-label="Mở giỏ hàng" aria-controls="cart-drawer" aria-expanded="false">
         Giỏ hàng <span id="cart-count" class="cart-count">0</span>
       </button>
 
@@ -52,10 +52,10 @@ const currentPath = Astro.url.pathname;
   </nav>
 </header>
 
-<div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+<div id="cart-drawer" class="cart-drawer" role="region" aria-labelledby="cart-drawer-title" aria-hidden="true" inert>
   <div class="cart-drawer-inner">
     <div class="cart-drawer-head">
-      <h3>Giỏ hàng của tôi</h3>
+      <h3 id="cart-drawer-title">Giỏ hàng của tôi</h3>
       <button id="cart-close" aria-label="Đóng">✕</button>
     </div>
     <div id="mini-cart-items" class="mini-cart-items"></div>
@@ -76,8 +76,8 @@ const currentPath = Astro.url.pathname;
   .header-actions{display:flex;align-items:center;gap:.75rem}
   .cart-btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:.45rem .9rem;font-weight:600;cursor:pointer;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
   .cart-count{background:var(--gold);border-radius:999px;padding:0 .45rem;margin-left:.4rem}
-  .cart-drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:#fff;z-index:200;transition:right .25s ease;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
-  .cart-drawer.open{right:0}
+  .cart-drawer{position:fixed;top:0;right:0;transform:translateX(103%);width:400px;max-width:92vw;height:100dvh;background:#fff;z-index:200;transition:transform .35s var(--rio-ease);box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+  .cart-drawer.open{transform:translateX(0)}
   .cart-drawer-inner{display:flex;flex-direction:column;height:100%;min-height:0}
   .cart-drawer-head{display:flex;justify-content:space-between;align-items:center;padding:1rem;border-bottom:1px solid #eee}
   .mini-cart-items{flex:1;min-height:0;overflow:auto;padding:1rem}
@@ -89,6 +89,7 @@ const currentPath = Astro.url.pathname;
 </style>
 
 <script>
+  import { escapeCartText, cartImagePath } from "../lib/cart-display";
   const btn = document.getElementById('hamburger-btn');
   const menu = document.getElementById('mobile-menu');
   const cartToggle = document.getElementById('cart-toggle');
@@ -126,10 +127,10 @@ const currentPath = Astro.url.pathname;
 
     itemsEl.innerHTML = items.map((item) => `
       <div class="mini-cart-row">
-        <img src="${item.image}" alt="${item.name}" style="width:64px;height:64px;object-fit:cover;border-radius:6px;" />
+        <img src="${cartImagePath(item.image)}" alt="${escapeCartText(item.name)}" style="width:64px;height:64px;object-fit:cover;border-radius:6px;" />
         <div>
-          <div style="font-weight:600;line-height:1.3">${item.name}</div>
-          <div style="font-size:.85rem;color:var(--text-secondary)">SL: ${item.quantity}</div>
+          <div style="font-weight:600;line-height:1.3">${escapeCartText(item.name)}</div>
+          <div style="font-size:.85rem;color:var(--text-secondary)">SL: ${escapeCartText(item.quantity)}</div>
         </div>
         <div style="font-weight:700">${window.RioCart.formatPrice(Number(item.price) * item.quantity)}</div>
       </div>
@@ -137,11 +138,21 @@ const currentPath = Astro.url.pathname;
   }
 
   function openCart(){
+    menu?.classList.remove('open');
+    btn?.setAttribute('aria-expanded', 'false');
+    cartDrawer?.removeAttribute('inert');
+    cartDrawer?.setAttribute('aria-hidden', 'false');
+    cartToggle?.setAttribute('aria-expanded', 'true');
     cartDrawer?.classList.add('open');
     cartBackdrop?.classList.add('open');
+    cartClose?.focus();
     document.body.classList.add('cart-open');
   }
   function closeCart(){
+    cartToggle?.focus();
+    cartDrawer?.setAttribute('inert', '');
+    cartDrawer?.setAttribute('aria-hidden', 'true');
+    cartToggle?.setAttribute('aria-expanded', 'false');
     cartDrawer?.classList.remove('open');
     cartBackdrop?.classList.remove('open');
     document.body.classList.remove('cart-open');
@@ -149,6 +160,15 @@ const currentPath = Astro.url.pathname;
   cartToggle?.addEventListener('click', () => { renderMiniCart(); openCart(); });
   cartClose?.addEventListener('click', closeCart);
   cartBackdrop?.addEventListener('click', closeCart);
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (cartDrawer?.classList.contains('open')) closeCart();
+    else if (menu?.classList.contains('open')) {
+      menu.classList.remove('open');
+      btn?.setAttribute('aria-expanded', 'false');
+      btn?.focus();
+    }
+  });
   window.addEventListener('cart:updated', renderMiniCart);
   window.addEventListener('DOMContentLoaded', renderMiniCart);
 </script>

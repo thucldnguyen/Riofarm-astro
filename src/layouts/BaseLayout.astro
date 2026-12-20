@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/storefront.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
@@ -13,6 +14,7 @@ export interface Props {
   noindex?: boolean;
   jsonLd?: object;
   noPaddingBottom?: boolean;
+  mainClass?: string;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   noindex,
   jsonLd,
   noPaddingBottom = false,
+  mainClass,
 } = Astro.props;
 ---
 
@@ -41,14 +44,15 @@ const {
       noindex={noindex}
       jsonLd={jsonLd}
     />
+    {mainClass !== 'orchard-home' && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" />}
     <script is:inline src="/cart.js"></script>
   </head>
-  <body>
+  <body class:list={[mainClass === 'orchard-home' && 'orchard-page']}>
     <Header />
-    <main class="main-content" style={noPaddingBottom ? 'padding-bottom:0' : ''}>
+    <main class:list={["main-content", mainClass]} style={noPaddingBottom ? 'padding-bottom:0' : ''}>
       <slot />
     </main>
-    <Footer />
+    <Footer orchard={mainClass === 'orchard-home'} />
 
     <!-- Zalo Floating Button -->
     <a

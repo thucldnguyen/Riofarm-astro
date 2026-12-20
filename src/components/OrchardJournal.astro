@@ -1,0 +1,123 @@
+---
+import type { BlogPost } from '../data/blog';
+
+export interface Props {
+  posts: BlogPost[];
+}
+const { posts } = Astro.props;
+const master = posts.find(({ slug }) => slug === 'rio-macca-thi-truong-han-quoc') ?? posts[0];
+const supporting = posts.filter(({ slug }) => slug !== master?.slug);
+const formatDate = new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium', timeZone: 'UTC' });
+const dateLabel = (iso: string) => formatDate.format(new Date(iso));
+---
+<section class="orchard-journal" id="nhat-ky" aria-labelledby="orchard-journal-heading">
+  <div class="journal-shell">
+    <header class="journal-header">
+      <div>
+        <p class="journal-eyebrow"><span aria-hidden="true"></span> Nhật ký nông trại</p>
+        <h2 id="orchard-journal-heading">Blog <em>Rio Macca</em></h2>
+        <p class="journal-intro">Những bài viết mới nhất về Rio Macca</p>
+      </div>
+      <a class="journal-all" href="/blog">Xem tất cả bài viết <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
+    </header>
+    {master && (
+      <div class="blog-preview-grid journal-spread">
+        <article class="blog-preview-card journal-feature">
+          <a href={master.link} class="journal-card">
+            <div class="journal-photo">
+              <img src={master.image} alt={master.alt} loading="lazy" decoding="async" />
+            </div>
+            <div class="journal-copy">
+              <p class="journal-meta"><span>{master.category}</span><time datetime={master.publishDate}>{dateLabel(master.publishDate)}</time></p>
+              <h3>{master.title}</h3>
+              <p class="journal-excerpt">{master.excerpt}</p>
+            </div>
+          </a>
+        </article>
+        <div class="journal-sidebar">
+          {supporting.map((post) => (
+            <article class="blog-preview-card journal-support">
+              <a href={post.link} class="journal-card">
+                <div class="journal-photo">
+                  <img src={post.image} alt={post.alt} loading="lazy" decoding="async" />
+                </div>
+                <div class="journal-copy">
+                  <p class="journal-meta"><span>{post.category}</span><time datetime={post.publishDate}>{dateLabel(post.publishDate)}</time></p>
+                  <h3>{post.title}</h3>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .orchard-journal {
+    background: #eee6d7; color: #302318;
+    padding: clamp(3.5rem, 8.5vw, 8rem) 0;
+    scroll-margin-top: 5rem;
+  }
+  .journal-shell { width: min(90%, 86rem); margin: auto; }
+  .journal-header {
+    display: flex; justify-content: space-between; align-items: end;
+    gap: 1rem 3rem; margin-bottom: clamp(1.8rem, 4.2vw, 3.5rem);
+    padding-bottom: 1.2rem; border-bottom: 1px solid #3023183b;
+  }
+  .journal-eyebrow {
+    display: flex; align-items: center; gap: .7em; margin-bottom: .8rem;
+    color: #58613a; text-transform: uppercase; letter-spacing: .17em; font-size: .73rem; font-weight: 750;
+  }
+  .journal-eyebrow span { inline-size: 1.5rem; block-size: 2px; background: #bd8f0b; }
+  .journal-header h2 {
+    font: 600 clamp(2.8rem,7.5vw,7rem)/1.06 var(--rio-serif, Georgia, serif);
+    letter-spacing: -.045em; text-wrap: balance;
+  }
+  .journal-header em { color: #58613a; font-weight: 500; }
+  .journal-intro { color: #625448; margin-top: .6rem; }
+  .journal-all { white-space: nowrap; font-weight: 750; font-size: .85rem; color: #624812; text-decoration: underline; text-underline-offset: .32em; }
+  .journal-all span { display: inline-block; padding-left: .2rem; transition: transform .33s var(--rio-ease,ease-out); }
+  .journal-all:is(:hover,:focus-visible) span { transform: translate(.16rem,-.15rem); }
+  #nhat-ky .journal-spread {
+    display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr);
+    align-items: start; gap: clamp(1.65rem,5vw,5rem);
+  }
+  .journal-card { display: block; color: inherit; text-decoration: none; }
+  .journal-photo { display: block; overflow: hidden; aspect-ratio: 1.62; background: #d1c5a9; }
+  .journal-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; transition: transform .38s var(--rio-ease,ease-out); }
+  .journal-card:is(:hover,:focus-visible) img { transform: scale(1.04); }
+  .journal-card:is(:hover,:focus-visible) h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+  .journal-copy { min-width: 0; }
+  .journal-feature .journal-copy { padding: 1.10rem 0 0; max-width: 55ch; }
+  .journal-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem;
+    font-size: .69rem; font-weight: 750; text-transform: uppercase; letter-spacing: .085em; color: #675636;
+    margin-bottom: .55rem;
+  }
+  .journal-meta time { color: #6b5e50; font-weight: 600; white-space: nowrap; }
+  .journal-meta time::before { content: "·"; display: inline-block; margin-right: .6rem; }
+  .journal-feature h3 { font: 600 clamp(1.9rem,3.55vw,3.2rem)/1.14 var(--rio-serif, Georgia, serif); letter-spacing: -.018em; }
+  .journal-excerpt { color: #625448; margin-top: .8rem; }
+  .journal-sidebar { display: grid; }
+  .journal-support + .journal-support { border-top: 1px solid #3023183b; margin-top: 1.4rem; padding-top: 1.4rem; }
+  .journal-support .journal-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.54fr); gap: .85rem; }
+  .journal-support .journal-photo { aspect-ratio: 1; }
+  .journal-support h3 { font: 600 clamp(1.06rem,1.9vw,1.54rem)/1.22 var(--rio-serif, Georgia, serif); }
+  @media (max-width: 830px) {
+    #nhat-ky .journal-spread { grid-template-columns: 1fr; }
+    .journal-header { align-items: start; flex-direction: column; }
+    .journal-support .journal-card { grid-template-columns: minmax(0,.62fr) minmax(0,1.5fr); align-items: center; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .journal-photo { animation: journal-aperture linear both; animation-timeline: view(); animation-range: entry 0% entry 84%; }
+      @keyframes journal-aperture { from { clip-path: inset(0 0 13%); } to { clip-path: inset(0); } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .journal-photo img, .journal-all span { transition: none; }
+    .journal-card:is(:hover,:focus-visible) img, .journal-all:is(:hover,:focus-visible) span { transform: none; }
+  }
+</style>
