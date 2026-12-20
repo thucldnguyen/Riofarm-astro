@@ -14,21 +14,13 @@ const jsonLd = {
     '@type': 'Brand',
     name: 'Rio Farm',
   },
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    seller: {
-      '@type': 'Organization',
-      name: 'Rio Farm',
-    },
-  },
 };
 ---
 
 <BaseLayout
   title="Hạt Dẻ Cười (Pistachio) | Rio Farm"
   description="Hạt dẻ cười pistachio Rio Farm - Tuyển chọn và đóng gói kín khí tại Lâm Hà, Lâm Đồng. Thơm bùi, giòn ngon, giàu dinh dưỡng."
-  canonical="https://riofarm.vn/product/hat-de-cuoi"
+  canonical="https://riofarm.vn/product/hat-de-cuoi/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -149,7 +141,7 @@ const jsonLd = {
       const qty = Math.max(1, Number(qtyEl?.value || 1));
       window.RioCart.addToCart(productData, qty);
       if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-      if (redirectToCheckout) window.location.href = '/checkout';
+      if (redirectToCheckout) window.location.href = '/checkout/';
     }
 
     addBtn?.addEventListener('click', () => addToCart(false));

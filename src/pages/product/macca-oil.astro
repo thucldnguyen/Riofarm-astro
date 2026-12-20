@@ -11,20 +11,13 @@ const jsonLd = {
   image: `https://riofarm.vn${product.image}`,
   description: product.description,
   brand: { '@type': 'Brand', name: 'Rio Farm' },
-  offers: {
-    '@type': 'Offer',
-    price: product.price,
-    priceCurrency: 'VND',
-    availability: 'https://schema.org/InStock',
-    seller: { '@type': 'Organization', name: 'Rio Farm' },
-  },
 };
 ---
 
 <BaseLayout
   title="Dầu Macca | Rio Farm"
   description="Dầu macadamia ép lạnh Rio Farm - Giàu omega, tốt cho tim mạch. Sản xuất tại Lâm Hà, Lâm Đồng."
-  canonical="https://riofarm.vn/product/macca-oil"
+  canonical="https://riofarm.vn/product/macca-oil/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -141,7 +134,7 @@ const jsonLd = {
         const qty = Math.max(1, Number(qtyEl?.value || 1));
         window.RioCart.addToCart(productData, qty);
         if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-        if (redirectToCheckout) window.location.href = '/checkout';
+        if (redirectToCheckout) window.location.href = '/checkout/';
       }
 
       addBtn?.addEventListener('click', () => addToCart(false));

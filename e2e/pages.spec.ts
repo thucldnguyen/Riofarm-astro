@@ -7,7 +7,7 @@ async function isMobileViewport(page: import('@playwright/test').Page) {
 
 test.describe('Contact Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/contact-us');
+    await page.goto('/contact-us/');
   });
 
   test('page title is correct', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('Contact Page', () => {
 
 test.describe('Support Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/support');
+    await page.goto('/support/');
   });
 
   test('page title is correct', async ({ page }) => {
@@ -94,8 +94,8 @@ test.describe('Navigation', () => {
   test('clicking Blog nav navigates to /blog', async ({ page }) => {
     await page.goto('/');
     const blogLink = (await isMobileViewport(page))
-      ? page.locator('#mobile-menu a[href="/blog"]')
-      : page.locator('header .desktop-nav a[href="/blog"]');
+      ? page.locator('#mobile-menu a[href="/blog/"]')
+      : page.locator('header .desktop-nav a[href="/blog/"]');
 
     if (await isMobileViewport(page)) {
       await page.locator('#hamburger-btn').click();
@@ -108,8 +108,8 @@ test.describe('Navigation', () => {
   test('clicking Liên Hệ navigates to /contact-us', async ({ page }) => {
     await page.goto('/');
     const contactLink = (await isMobileViewport(page))
-      ? page.locator('#mobile-menu a[href="/contact-us"]')
-      : page.locator('header .desktop-nav a[href="/contact-us"]');
+      ? page.locator('#mobile-menu a[href="/contact-us/"]')
+      : page.locator('header .desktop-nav a[href="/contact-us/"]');
 
     if (await isMobileViewport(page)) {
       await page.locator('#hamburger-btn').click();
@@ -120,7 +120,7 @@ test.describe('Navigation', () => {
   });
 
   test('clicking brand logo navigates to /', async ({ page }) => {
-    await page.goto('/blog');
+    await page.goto('/blog/');
     const logoLink = page.locator('.brand');
     await logoLink.click();
     await expect(page).toHaveURL(/\/$/);

@@ -6,9 +6,9 @@ const { locale = 'vi', homeTranslations = false } = Astro.props;
 const copy = shell[locale];
 const fallbackLabel = locale === 'vi' ? '' : ' (' + copy.vietnamese + ')';
 const navLinks = [
-  { label: copy.products + fallbackLabel, href: '/products' },
-  { label: copy.blog + fallbackLabel, href: '/blog' },
-  { label: copy.contact + fallbackLabel, href: '/contact-us' },
+  { label: copy.products + fallbackLabel, href: '/products/' },
+  { label: copy.blog + fallbackLabel, href: '/blog/' },
+  { label: copy.contact + fallbackLabel, href: '/contact-us/' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -55,7 +55,7 @@ const currentPath = Astro.url.pathname;
     {navLinks.map((link) => (
       <a href={link.href} class="mobile-nav-link">{link.label}</a>
     ))}
-    <a href="/cart" class="mobile-nav-link">{copy.cart + fallbackLabel}</a>
+    <a href="/cart/" class="mobile-nav-link">{copy.cart + fallbackLabel}</a>
   </nav>
 </header>
 
@@ -71,7 +71,7 @@ const currentPath = Astro.url.pathname;
         <strong>{copy.total}</strong><strong id="mini-cart-total">0 ₫</strong>
       </div>
       <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:.75rem;">{copy.shipping}</p>
-      <a href="/cart" class="btn-primary" style="display:block;">{copy.checkout}</a>
+      <a href="/cart/" class="btn-primary" style="display:block;">{copy.checkout}</a>
     </div>
   </div>
 </div>

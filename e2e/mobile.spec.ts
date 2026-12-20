@@ -33,7 +33,7 @@ test.describe('Mobile Navigation', () => {
   test('mobile menu closes when nav link clicked', async ({ page }) => {
     await page.goto('/');
     await page.locator('#hamburger-btn').click();
-    await page.locator('#mobile-menu a[href="/blog"]').click();
+    await page.locator('#mobile-menu a[href="/blog/"]').click();
     await expect(page).toHaveURL(/\/blog/);
   });
 

@@ -14,21 +14,13 @@ const jsonLd = {
     '@type': 'Brand',
     name: 'Rio Farm',
   },
-  offers: {
-    '@type': 'Offer',
-    availability: 'https://schema.org/InStock',
-    seller: {
-      '@type': 'Organization',
-      name: 'Rio Farm',
-    },
-  },
 };
 ---
 
 <BaseLayout
   title="Xoài Sấy Dẻo | Rio Farm"
   description="Xoài sấy dẻo RIO - ngọt mềm tự nhiên, đóng hộp kín. Phân phối bởi Rio Macca, Lâm Hà. HSD 6 tháng."
-  canonical="https://riofarm.vn/product/xoai-say-deo"
+  canonical="https://riofarm.vn/product/xoai-say-deo/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -148,7 +140,7 @@ const jsonLd = {
       const qty = Math.max(1, Number(qtyEl?.value || 1));
       window.RioCart.addToCart(productData, qty);
       if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-      if (redirectToCheckout) window.location.href = '/checkout';
+      if (redirectToCheckout) window.location.href = '/checkout/';
     }
 
     addBtn?.addEventListener('click', () => addToCart(false));

@@ -14,23 +14,13 @@ const jsonLd = {
     '@type': 'Brand',
     name: 'Rio Farm',
   },
-  offers: {
-    '@type': 'Offer',
-    price: product.price,
-    priceCurrency: 'VND',
-    availability: 'https://schema.org/InStock',
-    seller: {
-      '@type': 'Organization',
-      name: 'Rio Farm',
-    },
-  },
 };
 ---
 
 <BaseLayout
   title="Hạt macadamia sấy cao cấp | Rio Farm"
   description="Hạt macadamia sấy cao cấp Rio Macca - Nguồn gốc Lâm Hà, Lâm Đồng. Đóng gói hút chân không, giữ nguyên hương vị và dưỡng chất."
-  canonical="https://riofarm.vn/product/macca"
+  canonical="https://riofarm.vn/product/macca/"
   ogType="product"
   ogImage={product.image}
   jsonLd={jsonLd}
@@ -226,7 +216,7 @@ const jsonLd = {
         const qty = Math.max(1, Number(qtyEl?.value || 1));
         window.RioCart.addToCart(productData, qty);
         if (feedback) feedback.textContent = `Đã thêm ${qty} sản phẩm vào giỏ hàng`;
-        if (redirectToCheckout) window.location.href = '/checkout';
+        if (redirectToCheckout) window.location.href = '/checkout/';
       }
 
       addBtn?.addEventListener('click', () => addToCart(false));

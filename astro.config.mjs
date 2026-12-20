@@ -8,7 +8,7 @@ export default defineConfig({
   output: 'static',
   adapter: netlify(process.env.RIO_PLAYWRIGHT === '1' ? { devFeatures: false } : {}),
   integrations: [
-    sitemap(),
+    sitemap({ filter: (page) => !/^\/(?:cart|checkout)\/?$/.test(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],

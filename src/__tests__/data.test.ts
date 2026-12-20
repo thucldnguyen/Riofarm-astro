@@ -32,7 +32,7 @@ describe('Blog data', () => {
 
   it('blog post links should match /blog/<slug>', () => {
     blogPosts.forEach((post) => {
-      expect(post.link.replace(/\/$/, '')).toBe(`/blog/${post.slug}`);
+      expect(post.link).toBe(`/blog/${post.slug}/`);
     });
   });
 
