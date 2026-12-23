@@ -56,8 +56,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       return row;
     }));
     container.hidden = lines.length === 0;
-    message.value = lines.length ? ['Chào Rio Macca, cho mình hỏi giá và tình trạng hàng:', ...lines.map(line => `• ${line}`)].join('\n') : '';
-    if (status) status.textContent = '';
+    const nextMessage = lines.length ? ['Chào Rio Macca, cho mình hỏi giá và tình trạng hàng:', ...lines.map(line => `• ${line}`)].join('\n') : '';
+    if (status && message.value !== nextMessage) status.textContent = '';
+    message.value = nextMessage;
   }
   copyButton?.addEventListener('click', async () => {
     if (!message?.value || !status) return;
